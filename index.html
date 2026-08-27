@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -10,16 +10,29 @@
 
 <body>
   <canvas id="background-canvas"></canvas>
+  <div class="site-controls" aria-label="Site preferences">
+    <button class="control-button" id="language-toggle" type="button" aria-label="Switch to Bulgarian" title="Switch to Bulgarian">
+      <span class="control-label">BG</span>
+    </button>
+    <button class="control-button" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+      <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM3 11h2a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2Zm16 0h2a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2ZM5.64 4.22l1.42 1.42a1 1 0 1 1-1.42 1.42L4.22 5.64a1 1 0 0 1 1.42-1.42Zm12.72 12.72 1.42 1.42a1 1 0 1 1-1.42 1.42l-1.42-1.42a1 1 0 0 1 1.42-1.42Zm1.42-11.3-1.42 1.42a1 1 0 0 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42ZM7.06 18.36l-1.42 1.42a1 1 0 1 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42Z" />
+      </svg>
+      <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 9 9 0 1 0 20.5 15.4Z" />
+      </svg>
+    </button>
+  </div>
   <div class="content-wrapper">
     <header>
       <div class="header-content">
         <div class="greeting-status">
           <span class="status-content">
-            <span class="status-dot"></span> Online
+            <span class="status-dot"></span> <span data-i18n="status">Online</span>
           </span>
         </div>
 
-        <h1 class="main-heading">
+        <h1 class="main-heading" data-i18n-html="hero">
           Hey, I'm Robert.<br><span>I speak technology, but I think about people.</span>
         </h1>
         <div class="social-links">
@@ -42,7 +55,7 @@
                 d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM218 271.7L64.2 172.4C66 156.4 79.5 144 96 144l256 0c16.5 0 30 12.4 31.8 28.4L230 271.7c-1.8 1.2-3.9 1.8-6 1.8s-4.2-.6-6-1.8zm29.4 26.9L384 210.4 384 336c0 17.7-14.3 32-32 32L96 368c-17.7 0-32-14.3-32-32l0-125.6 136.6 88.2c7 4.5 15.1 6.9 23.4 6.9s16.4-2.4 23.4-6.9z" />
             </svg> </a>
         </div>
-        <p class="intro-paragraph">
+        <p class="intro-paragraph" data-i18n="intro">
           I enjoy connecting people with tools and systems that make their everyday work simpler,
           clearer and more effective.
         </p>
@@ -51,57 +64,58 @@
 
     <main>
       <section class="section">
-        <h2>Experience</h2>
+        <h2 data-i18n="experience">Experience</h2>
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-date">10/2024 - 07/2026</div>
             <div class="timeline-content">
-              <h3>HR Technology Specialist @ OJB Shalom</h3>
+              <h3 data-i18n="hr_title">HR Technology Specialist @ OJB Shalom</h3>
               <ul>
-                <li>Built and maintained BeitNet, the organization's internal intranet for employee communication
-                  and shared resources.</li>
-                <li>Managed the development of an employee leave platform, from requirements and testing to
-                  coordination with the external development team.</li>
-                <li>Administered Google Workspace, employee access, onboarding and offboarding, and the inventory and
-                  allocation of IT equipment.</li>
-                <li>Coordinated Wi-Fi and IT support, software and security vendors, and improvements to internal
-                  workflows.</li>
+                <li data-i18n-html="hr_1">Created and maintained the organization's internal <strong>intranet</strong> for news, employee
+                  information, shared resources, and internal communication.</li>
+                <li data-i18n-html="hr_2">Led the implementation of a new <strong>employee leave management platform</strong>, including
+                  requirements gathering, testing, feedback, and coordination with the external development team.</li>
+                <li data-i18n-html="hr_3">Managed <strong>Google Workspace</strong>, employee accounts and access, onboarding and offboarding
+                  processes, as well as IT equipment inventory and allocation.</li>
+                <li data-i18n="hr_4">Supported the organization's day-to-day technology needs, including Wi-Fi, software, internal
+                  tools, vendors, and troubleshooting.</li>
+                <li data-i18n="hr_5">Continuously improved internal workflows by identifying repetitive or unclear processes and finding
+                  simpler ways to handle them.</li>
               </ul>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-date">02/2024 - 10/2024</div>
             <div class="timeline-content">
-              <h3>Office Assistant @ OJB Shalom</h3>
+              <h3 data-i18n="office_title">Office Assistant @ OJB Shalom</h3>
               <ul>
-                <li>I help plan and manage events for over 250 people, making sure everything runs smoothly.</li>
-                <li>I keep track of supplies, schedule rooms, and help coordinate staff for different projects.</li>
-                <li>When tech issues pop up (like Wi-Fi or app problems), I'm the one who fixes them.</li>
+                <li data-i18n="office_1">I help plan and manage events for over 250 people, making sure everything runs smoothly.</li>
+                <li data-i18n="office_2">I keep track of supplies, schedule rooms, and help coordinate staff for different projects.</li>
               </ul>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-date">09/2023</div>
             <div class="timeline-content">
-              <h3>Bachelor in Computer Science @ New Bulgarian University</h3>
+              <h3 data-i18n="education_title">Bachelor in Computer Science @ New Bulgarian University</h3>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-date">09/2021 - 03/2023</div>
             <div class="timeline-content">
-              <h3>Web Developer @ Hlebarov.com</h3>
+              <h3 data-i18n="web_title">Web Developer @ Hlebarov.com</h3>
               <ul>
-                <li>I built WordPress websites from scratch, making them just right for clients.</li>
-                <li>I added special features using PHP and JavaScript to make websites do what clients needed.</li>
-                <li>I talked directly with clients to understand their vision and make decisions together.</li>
+                <li data-i18n="web_1">I built WordPress websites from scratch, making them just right for clients.</li>
+                <li data-i18n="web_2">I added special features using PHP and JavaScript to make websites do what clients needed.</li>
+                <li data-i18n="web_3">I talked directly with clients to understand their vision and make decisions together.</li>
               </ul>
             </div>
           </div>
           <div class="timeline-item">
             <div class="timeline-date">2016-09-01</div>
             <div class="timeline-content">
-              <h3>Leadership Program via Adraha College</h3>
-              <p>This two-year program helped me grow personally and learn to lead. I planned and ran creative
+              <h3 data-i18n="leadership_title">Leadership Program via Adraha College</h3>
+              <p data-i18n="leadership_text">This two-year program helped me grow personally and learn to lead. I planned and ran creative
                 activities
                 for a Jewish summer camp, which was all about teamwork and thinking outside the box.</p>
             </div>
@@ -135,7 +149,7 @@
       </section> -->
 
       <section class="section">
-        <h2>Tech <small>(I have 10+ projects with)</small></h2>
+        <h2 data-i18n-html="tech_heading">Tech <small>(I have 10+ projects with)</small></h2>
         <div class="tech-grid">
           <div class="tech-item">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
@@ -190,22 +204,22 @@
       </section>
 
       <section class="section">
-        <h2>Volunteering</h2>
+        <h2 data-i18n="volunteering">Volunteering</h2>
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-date">2023</div>
             <div class="timeline-content">
-              <h3>Humanitarian Help at Harmanly Refugee Center</h3>
-              <p>I volunteered at the Harmanly Refugee Center, helping with food distribution and translating between
+              <h3 data-i18n="humanitarian_title">Humanitarian Help at Harmanly Refugee Center</h3>
+              <p data-i18n="humanitarian_text">I volunteered at the Harmanly Refugee Center, helping with food distribution and translating between
                 Bulgarians and Americans. I also translated for a team building a kitchen for children in Cherven bryag.
               </p>
             </div>
           </div>
           <div class="timeline-item">
-            <div class="timeline-date">2021 - Present</div>
+            <div class="timeline-date" data-i18n="church_date">2021 - Present</div>
             <div class="timeline-content">
-              <h3>Part of tech team @ First Baptist Church, Sofia</h3>
-              <p>Since 2021, I've been actively serving in the tech team at First Baptist Church in Sofia. My main roles
+              <h3 data-i18n="church_title">Part of tech team @ First Baptist Church, Sofia</h3>
+              <p data-i18n="church_text">Since 2021, I've been actively serving in the tech team at First Baptist Church in Sofia. My main roles
                 include operating cameras during Sunday services and other live events, as well as coordinating a team
                 of
                 2 to 4 camera operators. I am also responsible for managing the livestream broadcasts on YouTube and
@@ -216,10 +230,10 @@
           <div class="timeline-item">
             <div class="timeline-date">09/2014 - 06/2016</div>
             <div class="timeline-content">
-              <h3>Dance Teacher @ ORT School</h3>
+              <h3 data-i18n="dance_title">Dance Teacher @ ORT School</h3>
               <ul>
-                <li>I taught Jewish dances to kids from 1st to 4th grade in after-school activities.</li>
-                <li>I helped them get ready for and show off their dancing skills at the end-of-school concert.</li>
+                <li data-i18n="dance_1">I taught Jewish dances to kids from 1st to 4th grade in after-school activities.</li>
+                <li data-i18n="dance_2">I helped them get ready for and show off their dancing skills at the end-of-school concert.</li>
               </ul>
             </div>
           </div>
@@ -228,7 +242,7 @@
     </main>
 
     <footer class="footer">
-      &copy; <span class="current-year"></span> Robert Stoyanov — Thanks for stopping by!
+      &copy; <span class="current-year"></span> <span data-i18n="footer">Robert Stoyanov — Thanks for stopping by!</span>
     </footer>
   </div>
 
