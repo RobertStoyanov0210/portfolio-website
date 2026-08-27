@@ -432,13 +432,18 @@ header {
   }
 
   .social-links {
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
   }
 
   .social-button {
-    width: 80%;
-    margin: 0 auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+    box-sizing: border-box;
   }
 
   .section {
@@ -447,11 +452,16 @@ header {
   }
 
   .timeline {
-    padding-left: 15px;
+    padding-left: 34px;
   }
 
   .timeline-item::before {
-    left: -20px;
+    left: -46px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-width: 3px;
+    box-shadow: 0 0 0 3px var(--primary-color);
   }
 
   .projects-grid,
