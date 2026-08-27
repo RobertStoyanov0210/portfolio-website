@@ -132,27 +132,21 @@ const timelineItems = document.querySelectorAll('.timeline-item');
 const scrollToTopBtn = document.getElementById('scrollToTopBtn');
 
 // --- Intersection Observer for Fade-in Animation ---
-const observerOptions = {
-  root: null, // viewport
-  rootMargin: '0px',
-  threshold: 0.2 // 20% of the item must be visible
-};
+if ('IntersectionObserver' in window && timelineItems.length > 0) {
+  const observerOptions = {
+    root: null, // viewport
+    rootMargin: '0px',
+    threshold: 0.2 // 20% of the item must be visible
+  };
 
-const observer = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      // Optional: Unobserve the item once it's visible if you only want the animation to play once
-      // observer.unobserve(entry.target);
-    } else {
-      // Optional: Remove 'is-visible' if you want the animation to reverse when scrolling out
-      entry.target.classList.remove('is-visible');
-    }
-  });
-}, observerOptions);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    });
+  }, observerOptions);
 
-timelineItems.forEach(item => {
-  observer.observe(item);
-});
+  document.documentElement.classList.add('timeline-animations');
+  timelineItems.forEach(item => observer.observe(item));
+}
 
 
