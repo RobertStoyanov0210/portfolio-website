@@ -14,7 +14,8 @@
   --dot-color: rgba(255, 255, 255, 0.3);
   --star-lightness: 70%;
   --shadow-color: rgba(0, 0, 0, 0.28);
-  --planet-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232b8fe8' stroke='%230d3457' stroke-width='2'/%3E%3Cpath d='M7 12c2-3 4-5 7-5l2 3-2 3-4 1-3-2Zm10-5c3 1 6 3 7 6l-3 2-3-1-1-4Zm-8 10 4-1 3 2-1 4-4 2-3-3Zm10-1 5-1c0 4-2 7-6 9l-2-3 3-5Z' fill='%234ec16f'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23ffffff' stroke-opacity='.45' stroke-width='.7'/%3E%3C/svg%3E") 24 24;
+  --classic-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3v22l6-5 4 9 4-2-4-8h8L4 3Z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3;
+  --classic-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M12 2a2 2 0 0 0-2 2v12l-2.4-2.4a2.6 2.6 0 0 0-3.7 3.7l6.7 9.3a6 6 0 0 0 4.9 2.4H22a6 6 0 0 0 6-6v-9a2 2 0 0 0-4 0v-2a2 2 0 0 0-4 0v-2a2 2 0 0 0-4 0V4a2 2 0 0 0-2-2h-2Z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 12 3;
 }
 
 [data-theme="light"] {
@@ -40,13 +41,13 @@ body {
   color: var(--text-color);
   margin: 0;
   min-width: 320px;
-  cursor: var(--planet-cursor), auto;
+  cursor: var(--classic-cursor-default), default;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a,
 button {
-  cursor: var(--planet-cursor), pointer;
+  cursor: var(--classic-cursor-pointer), pointer;
 }
 
 .section {
@@ -128,7 +129,7 @@ svg {
   color: var(--text-color);
   background: var(--card-background);
   box-shadow: 0 4px 12px var(--shadow-color);
-  cursor: var(--planet-cursor), pointer;
+  cursor: var(--classic-cursor-pointer), pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
@@ -475,9 +476,49 @@ header {
 /* Tech Grid */
 .tech-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 15px;
   text-align: center;
+}
+
+.tech-grid--general {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.skills-groups {
+  display: grid;
+  gap: 34px;
+}
+
+.skills-group-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.skills-group-header > svg {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  color: var(--primary-color);
+}
+
+.skills-group-header h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.25rem;
+}
+
+.skills-group-header h3 small {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--text-color);
+  font-size: 0.65rem;
+  font-weight: 400;
+  opacity: 0.72;
 }
 
 .tech-item {
@@ -493,6 +534,15 @@ header {
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
+.tech-item > svg {
+  width: 32px;
+  height: 32px;
+}
+
+.tech-item > span {
+  line-height: 1.25;
+}
+
 .tech-item:hover {
   transform: translateY(-3px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
@@ -504,6 +554,101 @@ header {
   /* You might need to apply a filter to make icons visible on dark background if they are originally dark */
   filter: invert(var(--theme-icon-invert, 0.8));
   /* Adjust for icon visibility */
+}
+
+/* Video and audio production */
+.production-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.55fr);
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-background);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.production-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.production-copy p {
+  margin: 0 0 18px;
+  line-height: 1.65;
+}
+
+.production-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.production-tools span {
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--background-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.youtube-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #c9002b;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.youtube-link:hover,
+.youtube-link:focus-visible {
+  background: #a90024;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--shadow-color);
+}
+
+.youtube-link:focus-visible {
+  outline: 3px solid color-mix(in srgb, #ff4066 55%, transparent);
+  outline-offset: 3px;
+}
+
+.youtube-link svg {
+  width: 22px;
+  height: 22px;
+}
+
+.channel-mark {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(145deg, #ff0033, #94001e);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.channel-mark svg {
+  width: 68px;
+  height: 68px;
+}
+
+.channel-mark strong {
+  font-size: 0.95rem;
 }
 
 /* Footer Styling */
@@ -574,10 +719,32 @@ header {
     box-shadow: 0 0 0 3px var(--primary-color);
   }
 
-  .projects-grid,
-  .tech-grid {
+  .projects-grid {
     grid-template-columns: 1fr;
-    /* Stack columns on small screens */
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tech-item {
+    padding: 14px 10px;
+    font-size: 0.9rem;
+  }
+
+  .skills-group-header h3 small {
+    display: block;
+    margin: 3px 0 0;
+  }
+
+  .production-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .channel-mark {
+    min-height: 140px;
   }
 
 }
