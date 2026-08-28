@@ -14,7 +14,7 @@
   --dot-color: rgba(255, 255, 255, 0.3);
   --star-lightness: 70%;
   --shadow-color: rgba(0, 0, 0, 0.28);
-  --earth-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232b8fe8' stroke='%230d3457' stroke-width='2'/%3E%3Cpath d='M7 12c2-3 4-5 7-5l2 3-2 3-4 1-3-2Zm10-5c3 1 6 3 7 6l-3 2-3-1-1-4Zm-8 10 4-1 3 2-1 4-4 2-3-3Zm10-1 5-1c0 4-2 7-6 9l-2-3 3-5Z' fill='%234ec16f'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23ffffff' stroke-opacity='.45' stroke-width='.7'/%3E%3C/svg%3E") 16 16;
+  --planet-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232b8fe8' stroke='%230d3457' stroke-width='2'/%3E%3Cpath d='M7 12c2-3 4-5 7-5l2 3-2 3-4 1-3-2Zm10-5c3 1 6 3 7 6l-3 2-3-1-1-4Zm-8 10 4-1 3 2-1 4-4 2-3-3Zm10-1 5-1c0 4-2 7-6 9l-2-3 3-5Z' fill='%234ec16f'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23ffffff' stroke-opacity='.45' stroke-width='.7'/%3E%3C/svg%3E") 24 24;
 }
 
 [data-theme="light"] {
@@ -40,13 +40,13 @@ body {
   color: var(--text-color);
   margin: 0;
   min-width: 320px;
-  cursor: var(--earth-cursor), auto;
+  cursor: var(--planet-cursor), auto;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a,
 button {
-  cursor: var(--earth-cursor), pointer;
+  cursor: var(--planet-cursor), pointer;
 }
 
 .section {
@@ -128,7 +128,7 @@ svg {
   color: var(--text-color);
   background: var(--card-background);
   box-shadow: 0 4px 12px var(--shadow-color);
-  cursor: var(--earth-cursor), pointer;
+  cursor: var(--planet-cursor), pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 

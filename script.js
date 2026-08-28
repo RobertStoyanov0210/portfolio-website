@@ -75,6 +75,100 @@ const root = document.documentElement;
 const languageToggle = document.getElementById('language-toggle');
 const themeToggle = document.getElementById('theme-toggle');
 
+const planetCursors = [
+  {
+    name: 'earth',
+    size: 48,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="25" fill="#2f9aff" stroke="#092c4c" stroke-width="3"/>
+      <path d="M15 23c4-7 10-12 18-15l5 6-3 7-8 2-4 7-7-2-1-5Zm22 2 9-5c5 4 9 10 10 17l-8 3-6-4-7-2 2-9ZM20 36l8-3 7 5-2 9-8 7c-6-2-11-7-14-13l9-5Zm20 7 8-2 5 4c-3 5-8 9-14 11l-3-6 4-7Z" fill="#48c774"/>
+      <path d="M20 15c8-5 20-4 28 2" fill="none" stroke="#aee6ff" stroke-width="2.5" stroke-linecap="round" opacity=".75"/>
+    </svg>`
+  },
+  {
+    name: 'saturn',
+    size: 48,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="33" rx="29" ry="10" fill="none" stroke="#d8aa5f" stroke-width="7" transform="rotate(-14 32 33)"/>
+      <circle cx="32" cy="31" r="19" fill="#e8c779" stroke="#6e522b" stroke-width="2.5"/>
+      <path d="M17 24h30M14 31h36M18 38h28" stroke="#b9824b" stroke-width="3" opacity=".65"/>
+      <path d="M7 40c12 5 32 1 48-10" fill="none" stroke="#f2d99b" stroke-width="3" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    name: 'jupiter',
+    size: 48,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64">
+      <defs><clipPath id="jupiter-clip"><circle cx="32" cy="32" r="25"/></clipPath></defs>
+      <circle cx="32" cy="32" r="25" fill="#e6c29f" stroke="#654534" stroke-width="3"/>
+      <g clip-path="url(#jupiter-clip)">
+        <path d="M5 17h54M4 25h56M4 34h56M5 44h54M9 51h46" stroke="#a96845" stroke-width="4" opacity=".72"/>
+        <path d="M4 21h56M4 39h56M8 48h48" stroke="#f4dfbd" stroke-width="3"/>
+        <ellipse cx="44" cy="39" rx="8" ry="5" fill="#c84f38"/>
+      </g>
+    </svg>`
+  },
+  {
+    name: 'venus',
+    size: 48,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="25" fill="#e5a83b" stroke="#69411e" stroke-width="3"/>
+      <path d="M11 22c12-8 28-8 42 0M8 31c15-7 33-5 48 3M11 43c13-6 27-5 42 1" fill="none" stroke="#ffd881" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <path d="M19 14c5 3 8 6 9 10M38 39c5 3 8 7 9 12" fill="none" stroke="#b96c2d" stroke-width="3" stroke-linecap="round"/>
+    </svg>`
+  },
+  {
+    name: 'mars',
+    size: 48,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="25" fill="#d9543f" stroke="#64271f" stroke-width="3"/>
+      <path d="M14 22c8-6 21-9 34-3M13 42c10 5 25 6 38-2" fill="none" stroke="#f07a54" stroke-width="4" opacity=".7"/>
+      <circle cx="23" cy="27" r="5" fill="#a63b30"/><circle cx="43" cy="39" r="7" fill="#a63b30"/><circle cx="39" cy="19" r="3" fill="#8d3029"/>
+      <circle cx="21" cy="25" r="2" fill="#f18a66"/><circle cx="40" cy="36" r="3" fill="#e66f55"/>
+    </svg>`
+  },
+  {
+    name: 'neptune',
+    size: 48,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="25" fill="#295dd7" stroke="#122a70" stroke-width="3"/>
+      <path d="M9 22c14 5 31 4 46-1M8 34c15-4 32-3 48 2M13 46c11-3 25-2 38 1" fill="none" stroke="#69a6ff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="43" cy="29" rx="7" ry="4" fill="#173d9b"/>
+      <path d="M19 14c8-4 18-4 26 0" fill="none" stroke="#b9dcff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+    </svg>`
+  },
+  {
+    name: 'sun',
+    size: 56,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 64 64">
+      <g stroke="#ffb300" stroke-width="4" stroke-linecap="round">
+        <path d="M32 3v8M32 53v8M3 32h8M53 32h8M11 11l6 6M47 47l6 6M53 11l-6 6M17 47l-6 6"/>
+      </g>
+      <circle cx="32" cy="32" r="20" fill="#ffd43b" stroke="#f08c00" stroke-width="3"/>
+      <circle cx="26" cy="25" r="8" fill="#fff3a6" opacity=".65"/>
+      <path d="M19 39c8 5 18 5 26 0" fill="none" stroke="#f59f00" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+    </svg>`
+  }
+];
+
+let planetCursorIndex = 0;
+
+function applyPlanetCursor() {
+  const planet = planetCursors[planetCursorIndex];
+  const hotspot = Math.round(planet.size / 2);
+  const encodedSvg = encodeURIComponent(planet.svg);
+
+  root.style.setProperty('--planet-cursor', `url("data:image/svg+xml,${encodedSvg}") ${hotspot} ${hotspot}`);
+  root.dataset.cursorPlanet = planet.name;
+}
+
+document.addEventListener('click', () => {
+  planetCursorIndex = (planetCursorIndex + 1) % planetCursors.length;
+  applyPlanetCursor();
+});
+
+applyPlanetCursor();
+
 function getSavedPreference(key, fallback) {
   try {
     return localStorage.getItem(key) || fallback;
