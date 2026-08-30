@@ -5,6 +5,8 @@ const TARGET_FRAME_DURATION = 1000 / 30;
 
 let canvas;
 let context;
+let staticCanvas;
+let staticContext;
 let reduceMotion;
 let dots = [];
 let stars = [];
@@ -15,13 +17,24 @@ let starTimer = null;
 let lastFrameTime = 0;
 let resizeTimeout;
 let initialized = false;
+let themeColors = {
+  background: '#101010',
+  dot: 'rgba(255, 255, 255, 0.3)',
+  starLightness: '70%'
+};
 
 function randomBetween(min, max) {
   return Math.random() * (max - min) + min;
 }
 
-function getThemeValue(name, fallback) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+function refreshThemeColors() {
+  const styles = getComputedStyle(document.documentElement);
+
+  themeColors = {
+    background: styles.getPropertyValue('--canvas-background').trim() || '#101010',
+    dot: styles.getPropertyValue('--dot-color').trim() || 'rgba(255, 255, 255, 0.3)',
+    starLightness: styles.getPropertyValue('--star-lightness').trim() || '70%'
+  };
 }
 
 class FallingStar {
@@ -29,15 +42,12 @@ class FallingStar {
     this.start = start;
     this.end = end;
     this.current = { ...start };
-    this.previous = { ...start };
-    this.color = `hsl(${Math.floor(Math.random() * 360)}, 100%, ${getThemeValue('--star-lightness', '70%')})`;
+    this.color = `hsl(${Math.floor(Math.random() * 360)}, 100%, ${themeColors.starLightness})`;
     this.progress = 0;
     this.speed = randomBetween(0.3, 1.2);
   }
 
   update(deltaSeconds) {
-    this.previous.x = this.current.x;
-    this.previous.y = this.current.y;
     this.progress += this.speed * deltaSeconds;
 
     const progress = Math.min(this.progress, 1);
@@ -46,8 +56,12 @@ class FallingStar {
   }
 
   draw() {
+    const trailProgress = Math.max(0, Math.min(this.progress, 1) - 0.08);
+    const trailX = this.start.x + (this.end.x - this.start.x) * trailProgress;
+    const trailY = this.start.y + (this.end.y - this.start.y) * trailProgress;
+
     context.beginPath();
-    context.moveTo(this.previous.x, this.previous.y);
+    context.moveTo(trailX, trailY);
     context.lineTo(this.current.x, this.current.y);
     context.strokeStyle = this.color;
     context.lineWidth = 2;
@@ -71,22 +85,27 @@ function generateDots(width, height) {
   return nextDots;
 }
 
-function drawBackground(reset = false) {
-  if (!context) return;
+function renderStaticBackground() {
+  if (!staticContext) return;
 
-  context.fillStyle = reset
-    ? getThemeValue('--canvas-background', '#101010')
-    : getThemeValue('--canvas-trail', 'rgba(16, 16, 16, 0.2)');
-
-  if (reset) context.clearRect(0, 0, canvasWidth, canvasHeight);
-  context.fillRect(0, 0, canvasWidth, canvasHeight);
-
-  context.fillStyle = getThemeValue('--dot-color', 'rgba(255, 255, 255, 0.3)');
+  staticContext.fillStyle = themeColors.background;
+  staticContext.fillRect(0, 0, canvasWidth, canvasHeight);
+  staticContext.fillStyle = themeColors.dot;
   dots.forEach((dot) => {
-    context.beginPath();
-    context.arc(dot.x, dot.y, DOT_RADIUS, 0, 2 * Math.PI);
-    context.fill();
+    staticContext.beginPath();
+    staticContext.arc(dot.x, dot.y, DOT_RADIUS, 0, 2 * Math.PI);
+    staticContext.fill();
   });
+}
+
+function drawStaticBackground() {
+  if (!context || !staticCanvas) return;
+
+  context.save();
+  context.setTransform(1, 0, 0, 1, 0, 0);
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(staticCanvas, 0, 0);
+  context.restore();
 }
 
 function resizeCanvas() {
@@ -98,27 +117,43 @@ function resizeCanvas() {
 
   canvas.width = Math.round(canvasWidth * pixelRatio);
   canvas.height = Math.round(canvasHeight * pixelRatio);
+  staticCanvas.width = canvas.width;
+  staticCanvas.height = canvas.height;
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  staticContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   dots = generateDots(canvasWidth, canvasHeight);
-  drawBackground(true);
+  stars = [];
+  renderStaticBackground();
+  drawStaticBackground();
 }
 
 function animate(timestamp) {
-  animationFrameId = requestAnimationFrame(animate);
-
   const elapsed = timestamp - lastFrameTime;
-  if (elapsed < TARGET_FRAME_DURATION) return;
+  if (elapsed < TARGET_FRAME_DURATION) {
+    animationFrameId = requestAnimationFrame(animate);
+    return;
+  }
 
   lastFrameTime = timestamp - (elapsed % TARGET_FRAME_DURATION);
-  drawBackground();
+  drawStaticBackground();
 
   for (let index = stars.length - 1; index >= 0; index -= 1) {
     const star = stars[index];
     star.update(elapsed / 1000);
-    star.draw();
 
     if (star.isDone()) stars.splice(index, 1);
+    else star.draw();
   }
+
+  if (stars.length > 0) animationFrameId = requestAnimationFrame(animate);
+  else animationFrameId = null;
+}
+
+function startFrameLoop() {
+  if (animationFrameId !== null || stars.length === 0) return;
+
+  lastFrameTime = performance.now();
+  animationFrameId = requestAnimationFrame(animate);
 }
 
 function createStar() {
@@ -132,6 +167,7 @@ function createStar() {
   } while (endIndex === startIndex);
 
   stars.push(new FallingStar(dots[startIndex], dots[endIndex]));
+  startFrameLoop();
 }
 
 function scheduleStar() {
@@ -139,16 +175,16 @@ function scheduleStar() {
   if (reduceMotion.matches || document.hidden) return;
 
   starTimer = setTimeout(() => {
+    starTimer = null;
     createStar();
     scheduleStar();
   }, randomBetween(400, 2200));
 }
 
 function startAnimation() {
-  if (!context || reduceMotion.matches || animationFrameId !== null) return;
+  if (!context || reduceMotion.matches || document.hidden) return;
 
-  lastFrameTime = performance.now();
-  animationFrameId = requestAnimationFrame(animate);
+  startFrameLoop();
   scheduleStar();
 }
 
@@ -164,20 +200,23 @@ function stopAnimation() {
 
 function handleMotionPreference() {
   stars = [];
-  drawBackground(true);
+  stopAnimation();
+  drawStaticBackground();
 
-  if (reduceMotion.matches) stopAnimation();
-  else startAnimation();
+  if (!reduceMotion.matches) startAnimation();
 }
 
 function start() {
+  refreshThemeColors();
   resizeCanvas();
   startAnimation();
 }
 
 export function refreshBackground() {
-  stars = [];
+  stopAnimation();
+  refreshThemeColors();
   resizeCanvas();
+  startAnimation();
 }
 
 export function initBackground() {
@@ -185,10 +224,12 @@ export function initBackground() {
 
   canvas = document.getElementById('background-canvas');
   context = canvas?.getContext('2d');
+  staticCanvas = document.createElement('canvas');
+  staticContext = staticCanvas.getContext('2d');
   reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   initialized = true;
 
-  if (!context) return;
+  if (!context || !staticContext) return;
 
   if (document.readyState === 'complete') start();
   else window.addEventListener('load', start, { once: true });

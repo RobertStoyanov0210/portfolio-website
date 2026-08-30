@@ -10,7 +10,6 @@
   --hover-background: #343434;
   --online-color: #00ff00;
   --canvas-background: #101010;
-  --canvas-trail: rgba(16, 16, 16, 0.2);
   --dot-color: rgba(255, 255, 255, 0.3);
   --star-lightness: 70%;
   --shadow-color: rgba(0, 0, 0, 0.28);
@@ -28,7 +27,6 @@
   --hover-background: #e2e6ea;
   --online-color: #087c28;
   --canvas-background: #f4f6f8;
-  --canvas-trail: rgba(244, 246, 248, 0.24);
   --dot-color: rgba(17, 17, 17, 0.2);
   --star-lightness: 38%;
   --shadow-color: rgba(18, 24, 31, 0.14);
@@ -80,12 +78,6 @@ h2 {
   margin-bottom: 25px;
 }
 
-h2 small {
-  font-size: 11px;
-  color: var(--text-color);
-}
-
-
 h3 {
   font-size: 1.5em;
 }
@@ -130,7 +122,6 @@ svg {
   color: var(--text-color);
   background: var(--card-background);
   box-shadow: 0 4px 12px var(--shadow-color);
-  cursor: var(--classic-cursor-pointer), pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
@@ -182,12 +173,10 @@ header {
   margin: 0 auto 40px auto;
   padding: 40px 20px;
   text-align: center;
-  position: relative;
 }
 
 
 .greeting-status {
-  position: relative;
   margin-bottom: 10px;
 }
 
@@ -248,7 +237,7 @@ header {
 }
 
 /* Specific highlight for name (similar to example) */
-.main-heading span {
+.hero-highlight {
   color: var(--primary-color);
 }
 
@@ -283,15 +272,6 @@ header {
 .social-button:hover {
   background-color: var(--hover-background);
   border-color: var(--primary-color);
-  color: var(--text-color);
-}
-
-.social-button .icon {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
-  filter: invert(var(--theme-icon-invert, 0));
-  /* Adjust icon color for light theme */
 }
 
 /* Timeline Styling */
@@ -311,14 +291,6 @@ header {
   transform: translateY(0);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
   /* Animation properties */
-}
-
-.social-button svg {
-  color: var(--text-color);
-}
-
-.social-button:hover svg {
-  color: var(--text-color);
 }
 
 .timeline-animations .timeline-item {
@@ -403,77 +375,6 @@ header {
   margin-bottom: 5px;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .container {
-    margin: 20px auto;
-    padding: 15px;
-  }
-
-  h1 {
-    font-size: 2em;
-  }
-
-  .timeline {
-    padding-left: 30px;
-  }
-
-  .timeline-item::before {
-    left: -40px;
-    width: 16px;
-    height: 16px;
-    top: 6px;
-  }
-
-  .timeline-date {
-    font-size: 1em;
-  }
-
-  .timeline-content h3 {
-    font-size: 1.2em;
-  }
-}
-
-/* Projects Grid */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
-}
-
-.project-card {
-  background-color: var(--card-background);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 20px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-}
-
-.project-card h3 {
-  margin-top: 0;
-  color: var(--primary-color);
-}
-
-.tech-tags {
-  margin-top: 15px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tech-tag {
-  background-color: var(--border-color);
-  color: var(--text-color);
-  padding: 5px 10px;
-  border-radius: 5px;
-  font-size: 0.8em;
-}
-
 /* Tech Grid */
 .tech-grid {
   display: grid;
@@ -532,7 +433,7 @@ header {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .tech-item > svg {
@@ -547,16 +448,9 @@ header {
 }
 
 .tech-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
-
-.tech-icon {
-  width: 40px;
-  height: 40px;
-  /* You might need to apply a filter to make icons visible on dark background if they are originally dark */
-  filter: invert(var(--theme-icon-invert, 0.8));
-  /* Adjust for icon visibility */
+  transform: translateY(-7px);
+  border-color: var(--primary-color);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--primary-color) 22%, transparent);
 }
 
 /* Video and audio production */
@@ -610,14 +504,14 @@ header {
   color: #fff;
   text-decoration: none;
   font-weight: 700;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
 }
 
 .youtube-link:hover,
 .youtube-link:focus-visible {
   background: #a90024;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px var(--shadow-color);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px color-mix(in srgb, #c9002b 32%, transparent);
 }
 
 .youtube-link:focus-visible {
@@ -628,6 +522,16 @@ header {
 .youtube-link svg {
   width: 22px;
   height: 22px;
+}
+
+.youtube-link-arrow {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.youtube-link:hover .youtube-link-arrow,
+.youtube-link:focus-visible .youtube-link-arrow {
+  transform: translateX(7px);
 }
 
 .channel-mark {
@@ -656,7 +560,6 @@ header {
 
 /* Footer Styling */
 .footer {
-  position: relative;
   text-align: center;
   padding: 20px;
   margin-top: 40px;
@@ -722,8 +625,12 @@ header {
     box-shadow: 0 0 0 3px var(--primary-color);
   }
 
-  .projects-grid {
-    grid-template-columns: 1fr;
+  .timeline-date {
+    font-size: 1em;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.2em;
   }
 
   .tech-grid {

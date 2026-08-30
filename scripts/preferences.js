@@ -1,4 +1,4 @@
-import { translations } from './translations.js';
+import { bulgarianTranslations } from './translations.js';
 import { getPreference, savePreference } from './storage.js';
 
 const LANGUAGE_KEY = 'portfolio-language';
@@ -8,32 +8,43 @@ export function initPreferences({ onThemeChange = () => {} } = {}) {
   const root = document.documentElement;
   const languageToggle = document.getElementById('language-toggle');
   const themeToggle = document.getElementById('theme-toggle');
+  const englishThemeLabels = {
+    light: themeToggle?.getAttribute('aria-label'),
+    dark: themeToggle?.dataset.darkLabel
+  };
+  const englishTitle = document.title;
+  const textContent = [...document.querySelectorAll('[data-i18n]')].map((element) => ({
+    element,
+    key: element.dataset.i18n,
+    english: element.textContent.trim()
+  }));
+  const ariaLabels = [...document.querySelectorAll('[data-i18n-aria-label]')].map((element) => ({
+    element,
+    key: element.dataset.i18nAriaLabel,
+    english: element.getAttribute('aria-label')
+  }));
 
   let language = getPreference(LANGUAGE_KEY, 'bg');
   let theme = getPreference(THEME_KEY, 'dark');
 
-  if (!translations[language]) language = 'bg';
+  if (!['bg', 'en'].includes(language)) language = 'bg';
   if (!['dark', 'light'].includes(theme)) theme = 'dark';
 
   function updateLabels() {
     const isBulgarian = language === 'bg';
     const isDark = theme === 'dark';
     const languageLabel = languageToggle?.querySelector('.control-label');
-    const controls = document.querySelector('.site-controls');
 
     if (languageLabel) languageLabel.textContent = isBulgarian ? 'EN' : 'BG';
-    if (controls) controls.setAttribute('aria-label', isBulgarian ? 'Настройки на сайта' : 'Site preferences');
 
     if (languageToggle) {
-      const label = isBulgarian ? 'Превключи на английски' : 'Switch to Bulgarian';
-      languageToggle.setAttribute('aria-label', label);
-      languageToggle.title = label;
+      languageToggle.title = languageToggle.getAttribute('aria-label');
     }
 
     if (themeToggle) {
       const label = isBulgarian
-        ? (isDark ? 'Превключи към светла тема' : 'Превключи към тъмна тема')
-        : (isDark ? 'Switch to light theme' : 'Switch to dark theme');
+        ? bulgarianTranslations[isDark ? 'theme_light_label' : 'theme_dark_label']
+        : englishThemeLabels[isDark ? 'light' : 'dark'];
 
       themeToggle.setAttribute('aria-label', label);
       themeToggle.title = label;
@@ -41,18 +52,19 @@ export function initPreferences({ onThemeChange = () => {} } = {}) {
   }
 
   function applyLanguage(nextLanguage) {
-    language = translations[nextLanguage] ? nextLanguage : 'bg';
+    language = nextLanguage === 'en' ? 'en' : 'bg';
     root.lang = language;
-    document.title = translations[language].title;
+    document.title = language === 'bg' ? bulgarianTranslations.title : englishTitle;
 
-    document.querySelectorAll('[data-i18n]').forEach((element) => {
-      const value = translations[language][element.dataset.i18n];
-      if (value) element.textContent = value;
+    textContent.forEach(({ element, key, english }) => {
+      element.textContent = language === 'bg' ? (bulgarianTranslations[key] ?? english) : english;
     });
 
-    document.querySelectorAll('[data-i18n-html]').forEach((element) => {
-      const value = translations[language][element.dataset.i18nHtml];
-      if (value) element.innerHTML = value;
+    ariaLabels.forEach(({ element, key, english }) => {
+      element.setAttribute(
+        'aria-label',
+        language === 'bg' ? (bulgarianTranslations[key] ?? english) : english
+      );
     });
 
     savePreference(LANGUAGE_KEY, language);
