@@ -807,3 +807,118 @@ header {
     transform: none !important;
   }
 }
+
+/* Floating planets (scripts/planets.js). They sit above the page text but below the controls. */
+.planets {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.planet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: auto;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.planet--ready {
+  opacity: 1;
+}
+
+.planet-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: planet-spin 40s linear infinite;
+  transition: transform 0.3s var(--ease-out-back), filter 0.3s ease;
+}
+
+.planet--megdana .planet-body {
+  /* A spinning tilted ring looks wrong, so this planet only drifts. */
+  animation: none;
+}
+
+.planet--active .planet-body,
+.planet:hover .planet-body {
+  filter: drop-shadow(0 0 10px var(--planet-glow));
+}
+
+.planet--ognishte { --planet-glow: #ec8a3c; --planet-ink: #ecdfc6; --planet-bg: #211b15; }
+.planet--megdana { --planet-glow: #c76b4a; --planet-ink: #fff2f5; --planet-bg: #540a42; }
+
+/* The label opens to the right and below by default; planets.js flips it near the edges. */
+.planet-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  background: var(--planet-bg);
+  color: var(--planet-ink);
+  border: 1px solid var(--planet-glow);
+  box-shadow: 0 6px 18px var(--shadow-color);
+  font-size: 15px;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.planet-label small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.planet--label-left .planet-label {
+  left: auto;
+  right: calc(100% + 10px);
+}
+
+.planet--label-up .planet-label {
+  top: auto;
+  bottom: 50%;
+  transform: translateY(0) scale(0.9);
+}
+
+.planet--active .planet-label,
+.planet:hover .planet-label {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.planet--label-up.planet--active .planet-label,
+.planet--label-up:hover .planet-label {
+  transform: translateY(0) scale(1);
+}
+
+@keyframes planet-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .planet {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet-body {
+    animation: none;
+  }
+}
