@@ -374,6 +374,29 @@ header {
 }
 
 /* Tech Grid */
+.timeline-era {
+  position: relative;
+  margin: 8px 0 28px -52px;
+}
+
+.timeline-era span {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  background: var(--background-color);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Entries after the "Early years" marker get a hollow dot so they read as history */
+.timeline-era ~ .timeline-item::before {
+  background-color: var(--background-color);
+}
+
 .tech-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
