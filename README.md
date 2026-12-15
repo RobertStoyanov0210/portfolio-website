@@ -15,6 +15,7 @@ Personal portfolio of Robert Stoyanov. Plain HTML, CSS and JavaScript modules, n
 | `scripts/preferences.js` | Language and theme toggles, saved choices, system theme |
 | `scripts/background.js` | Animated dot-grid canvas |
 | `scripts/timeline.js` | Reveal-on-scroll for timeline entries |
+| `ognishte/index.html` | "Каменно огнище", a self-contained idle game served at /ognishte/ (prototype, noindex). Saves to localStorage |
 
 ## Common edits
 

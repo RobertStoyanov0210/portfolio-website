@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Каменно огнище</title>
+<meta name="claude:search" content="Каменно огнище is a browser idle / incremental game about a dwarven mountain hold. You harvest and mine by hand, build production chains from ore to iron to tools, hire apprentices that automate clicking, defend the gate against endless waves, write IF/THEN rune rules for automation and start a new generation for permanent legacy bonuses. Dark fantasy look with an illustrated hold scene; progress is saved locally in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16120e;--panel:#211b15;--panel2:#2a221a;--line:#3a2f24;--ink:#ecdfc6;--mute:#a8987e;--ember:#ec8a3c;--gold:#dcae4b;--moss:#8fae5a;--bad:#d9594a;--rune:#7fb6d9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alegreya SC",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,5vw,44px);color:var(--gold)}
+h2{font-size:22px;color:var(--gold);margin:4px 0 10px}
+h3{font-size:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#120f0b;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;padding:14px 0 8px}
+.gen{color:var(--mute);font-size:15px}
+.goal{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ember);border-radius:8px;padding:8px 12px;font-size:15px;max-width:560px}
+.goal b{color:var(--ember)}
+#scene{display:block;width:100%;height:clamp(170px,30vw,300px);border-radius:12px;background:#0e0b09}
+.resbar{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.res{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:15px}
+.res svg{width:20px;height:20px;flex:none}
+.res .v{font-weight:700}
+.res .r{color:var(--mute);font-size:13px}
+.res .r.neg{color:var(--bad)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;min-height:44px;color:var(--mute);white-space:nowrap;font-weight:500}
+.tabs button.on{color:var(--ink);border-color:var(--ember)}
+.tabs button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ember);margin-left:6px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .n{color:var(--gold);font-weight:700}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.line{font-size:14px}
+.line .p{color:var(--moss)}.line .c{color:var(--bad)}
+.cost{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.cost span.no{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{background:var(--panel2);border:1px solid #4a3c2d;border-radius:8px;padding:8px 14px;min-height:44px;font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--ember)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.main{background:#3b2414;border-color:var(--ember);color:#ffd9b5}
+.btn.sm{min-height:36px;padding:4px 10px;font-weight:500}
+.act{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%}
+.act small{color:var(--mute);font-weight:400}
+.bar{height:10px;background:#120f0b;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--ember);width:0}
+.bar.hp i{background:var(--moss)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:26px;color:var(--gold);font-family:"Alegreya SC",serif}
+.stat small{color:var(--mute)}
+.log{font-size:14px;color:var(--mute);max-height:180px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.log div.w{color:var(--moss)}.log div.l{color:var(--bad)}
+.rule{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--rune);border-radius:8px;padding:8px}
+.rule.off{opacity:.55}
+.rule input[type=number]{width:110px}
+.rule .k{color:var(--rune);font-weight:700}
+.rule .f{color:var(--mute);font-size:13px;margin-left:auto}
+.sect{margin:18px 0}
+.note{color:var(--mute);font-size:14px}
+.toasts{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px;z-index:20;max-width:min(360px,90vw)}
+.toast{background:#2d2117;border:1px solid var(--ember);border-radius:8px;padding:8px 12px;font-size:15px;box-shadow:0 6px 20px #0008;animation:in .25s}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.modal{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:30;padding:16px}
+.modal.hidden{display:none}
+.mbox{background:var(--panel);border:1px solid var(--ember);border-radius:12px;padding:18px;max-width:440px;width:100%}
+.mbox ul{padding-left:18px;margin:8px 0 14px}
+textarea{width:100%;min-height:90px;font-size:13px}
+footer{color:var(--mute);font-size:13px;padding:24px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Каменно огнище</h1><div class="gen" id="gen">Поколение 1</div></div>
+    <div class="goal" id="goal"></div>
+  </header>
+  <svg id="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Изглед към джуджешката крепост"></svg>
+  <div class="resbar" id="resbar"></div>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+  <footer>Играта се записва автоматично в този браузър. За резервно копие или пренос на друго устройство използвай „Запис“.</footer>
+</div>
+<div class="toasts" id="toasts"></div>
+<div class="modal hidden" id="modal"><div class="mbox"><div id="mbody"></div><div class="row" id="mbtns"></div></div></div>
+<script>
+{
+'use strict';
+/* Kamenno Ognishte: idle game about a dwarven mountain hold.
+   Loop: manual work -> buildings and production chains -> apprentices (auto actions)
+   -> gate waves (tower defense) -> runes (IF/THEN automation) -> new generation (prestige). */
+
+const SAVE_KEY = 'kamenno-ognishte-save-v1';
+
+// Small inline SVG icons per resource (24x24 viewBox).
+const ICON = {
+  grain:'<path d="M12 22V9" stroke="#d9b65a" stroke-width="2"/><ellipse cx="12" cy="6" rx="3" ry="4.5" fill="#e6c35f"/><ellipse cx="8" cy="11" rx="2.4" ry="3.6" fill="#d9b65a" transform="rotate(-30 8 11)"/><ellipse cx="16" cy="11" rx="2.4" ry="3.6" fill="#d9b65a" transform="rotate(30 16 11)"/>',
+  wood:'<rect x="3" y="8" width="18" height="9" rx="4.5" fill="#8a5a33"/><ellipse cx="19" cy="12.5" rx="3" ry="4.5" fill="#d1a06a"/><ellipse cx="19" cy="12.5" rx="1.2" ry="2" fill="#8a5a33"/>',
+  stone:'<path d="M4 18l2-8 6-4 7 3 2 9z" fill="#8d8a84"/><path d="M6 10l6-4 7 3-6 3z" fill="#b2aea6"/>',
+  ore:'<path d="M3 19l3-9 7-5 8 6-2 8z" fill="#5d4c42"/><circle cx="10" cy="12" r="1.8" fill="#d9774a"/><circle cx="15" cy="14" r="1.4" fill="#d9774a"/><circle cx="12" cy="16.5" r="1.1" fill="#d9774a"/>',
+  iron:'<path d="M4 15l4-6h12l-4 6z" fill="#9fb1bd"/><path d="M4 15h12v4H4z" fill="#6f818c"/><path d="M16 15l4-6v4l-4 6z" fill="#54646e"/>',
+  tools:'<rect x="11" y="9" width="2.6" height="13" rx="1" fill="#8a5a33" transform="rotate(35 12 15)"/><path d="M5 6l7-3 7 3-2 3-5-2-5 2z" fill="#9fb1bd"/>',
+  gold:'<circle cx="12" cy="12" r="8.5" fill="#dcae4b"/><circle cx="12" cy="12" r="6" fill="none" stroke="#a87e28" stroke-width="1.5"/>',
+  gems:'<path d="M6 9l3-4h6l3 4-6 11z" fill="#6fc3e0"/><path d="M6 9h12l-6 11z" fill="#3e93b8"/>',
+};
+const icon = id => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg>`;
+
+const RES = {
+  grain:{name:'Зърно', price:0.05}, wood:{name:'Дърво', price:0.1}, stone:{name:'Камък', price:0.15},
+  ore:{name:'Руда', price:0.6}, iron:{name:'Желязо', price:2.5}, tools:{name:'Сечива', price:15},
+  gold:{name:'Злато'}, gems:{name:'Скъпоценни камъни'},
+};
+const RIDS = Object.keys(RES);
+const SELLABLE = ['grain','wood','stone','ore','iron','tools'];
+
+// Producers run in this order, so a chain (mine -> smelter -> forge) feeds itself within one tick.
+const BUILDINGS = [
+  {id:'field', name:'Нива', desc:'Отглежда зърно за цялото селище.', cost:{wood:10}, prod:{grain:0.6}},
+  {id:'lumber', name:'Дърварска колиба', desc:'Сече дърва в гората под склона.', cost:{grain:15}, prod:{wood:0.5}, unlock:()=>S.run.grain>=8},
+  {id:'quarry', name:'Каменоломна', desc:'Дяла камък от планината.', cost:{wood:30,grain:20}, prod:{stone:0.4}, unlock:()=>S.run.wood>=15},
+  {id:'mine', name:'Мина', desc:'Копае руда. Миньорите ядат зърно.', cost:{stone:50,wood:40}, prod:{ore:0.3}, cons:{grain:0.4}, unlock:()=>S.run.stone>=25},
+  {id:'smelter', name:'Пещ', desc:'Топи руда в желязо, гори дърва.', cost:{stone:80,ore:20}, prod:{iron:0.25}, cons:{ore:0.5,wood:0.3}, unlock:()=>S.run.ore>=8},
+  {id:'forge', name:'Ковачница', desc:'Кове сечива от желязо.', cost:{stone:150,iron:40}, prod:{tools:0.1}, cons:{iron:0.4,wood:0.2}, unlock:()=>S.run.iron>=10},
+  {id:'tower', name:'Стрелкова кула', desc:'Стреля по враговете при портата.', cost:{stone:120,iron:20}, atk:4, unlock:()=>S.b.smelter>=1},
+  {id:'wall', name:'Каменна стена', desc:'Поема удара на вълните.', cost:{stone:200}, hp:40, unlock:()=>S.b.tower>=1},
+  {id:'hall', name:'Руническа зала', desc:'Отключва руните: правила, които играят вместо теб.', cost:{gold:300,stone:400,gems:2}, max:1, unlock:()=>S.stats.gemsEver>=1},
+];
+const B = Object.fromEntries(BUILDINGS.map(b=>[b.id,b]));
+
+const ACTIONS = [
+  {id:'harvest', name:'Ожъни', res:'grain', amt:1},
+  {id:'chop', name:'Сечи дърва', res:'wood', amt:1, unlock:()=>S.run.grain>=5},
+  {id:'cut', name:'Дялай камък', res:'stone', amt:1, unlock:()=>seen('quarry')},
+  {id:'dig', name:'Копай руда', res:'ore', amt:0.5, unlock:()=>seen('mine')},
+];
+
+const UPGRADES = [
+  {id:'apprentice', name:'Чирак', desc:'Изпълнява всяко ръчно действие веднъж в секунда.', cost:{grain:120,gold:15}, unlock:()=>S.run.gold>=1},
+  {id:'sickles', name:'Железни сърпове', desc:'Нивите ×2.', cost:{iron:15,wood:80}, mult:{field:2}, unlock:()=>S.run.iron>=3},
+  {id:'axes', name:'Железни брадви', desc:'Дърварските колиби ×2.', cost:{iron:25,grain:200}, mult:{lumber:2}, unlock:()=>S.run.iron>=3},
+  {id:'picks', name:'Кирки със стоманен връх', desc:'Каменоломни и мини ×2, ръчната работа ×2.', cost:{iron:60,gold:80}, mult:{quarry:2,mine:2,click:2}, unlock:()=>S.run.iron>=15},
+  {id:'bellows', name:'Ковашки мехове', desc:'Пещите дават ×1.5 желязо от същата руда.', cost:{tools:4,gold:120}, mult:{smelter:1.5}, unlock:()=>S.run.tools>=1},
+  {id:'apprentice2', name:'Гилдия на чираците', desc:'Чираците работят 5 пъти в секунда.', cost:{tools:10,gold:250}, unlock:()=>S.up.apprentice&&S.run.tools>=3},
+  {id:'crossbows', name:'Арбалети', desc:'Атака на кулите ×2.', cost:{tools:8,iron:80}, mult:{atk:2}, unlock:()=>S.b.tower>=1},
+  {id:'mortar', name:'Хоросан', desc:'Здравина на стените ×2.', cost:{stone:1500,gold:200}, mult:{hp:2}, unlock:()=>S.b.wall>=1},
+  {id:'caravan', name:'Търговски керван', desc:'Цените на пазара ×1.5.', cost:{tools:15,gold:400}, mult:{trade:1.5}, unlock:()=>S.run.gold>=200},
+  {id:'rotation', name:'Сеитбооборот', desc:'Нивите ×3.', cost:{gold:1200,tools:25}, mult:{field:3}, unlock:()=>S.up.sickles&&S.run.gold>=500},
+  {id:'lumber2', name:'Дъскорезница', desc:'Дърварските колиби ×3.', cost:{iron:600,gold:1500}, mult:{lumber:3}, unlock:()=>S.up.axes&&S.run.gold>=800},
+  {id:'quarry2', name:'Взривна кариера', desc:'Каменоломните ×3.', cost:{tools:30,gold:1500}, mult:{quarry:3}, unlock:()=>S.up.picks&&S.run.gold>=800},
+  {id:'deep', name:'Дълбоки галерии', desc:'Мините ×3 и понякога намират скъпоценни камъни.', cost:{tools:40,gold:2000}, mult:{mine:3}, unlock:()=>S.run.gold>=800},
+  {id:'smelt2', name:'Доменна пещ', desc:'Пещите ×2.', cost:{stone:8000,tools:40,gold:3000}, mult:{smelter:2}, unlock:()=>S.up.bellows&&S.run.gold>=1500},
+  {id:'runehammer', name:'Рунически чук', desc:'Ковачниците ×2.', cost:{gems:4,gold:2500}, mult:{forge:2}, unlock:()=>S.b.hall>=1},
+  {id:'apprentice3', name:'Механични чираци', desc:'Ръчните действия се изпълняват 25 пъти в секунда.', cost:{gems:6,tools:100}, unlock:()=>S.up.apprentice2&&S.b.hall>=1},
+  {id:'ballista', name:'Балисти', desc:'Атака на кулите ×3.', cost:{tools:60,gold:4000}, mult:{atk:3}, unlock:()=>S.up.crossbows&&S.maxWave>=12},
+  {id:'bastion', name:'Бастиони', desc:'Здравина ×3.', cost:{stone:20000,tools:50}, mult:{hp:3}, unlock:()=>S.up.mortar&&S.maxWave>=12},
+  {id:'runeslots', name:'Дълбоки руни', desc:'+2 слота за руни.', cost:{gems:8,gold:5000}, unlock:()=>S.b.hall>=1&&S.maxWave>=15},
+];
+
+const LEGACY = [
+  {id:'blood', name:'Кръвта на предците', desc:'+25% към цялото производство на ниво.', cost:l=>l+1},
+  {id:'hands', name:'Силни ръце', desc:'Ръчната работа и чираците ×2 на ниво.', cost:l=>2**l},
+  {id:'veterans', name:'Стари бойци', desc:'+40% атака на кулите на ниво.', cost:l=>l+1},
+  {id:'merchant', name:'Фамилен печат', desc:'+20% към цените на пазара на ниво.', cost:l=>l+1},
+  {id:'heirloom', name:'Семейно съкровище', desc:'Всяко ново поколение започва с 2 ниви и 2 дърварски колиби на ниво, плюс малко ресурси.', cost:l=>2*(l+1), max:5},
+  {id:'stones', name:'Паметни камъни', desc:'Руническата зала, руните и слотовете остават при ново поколение.', cost:()=>4, max:1},
+  {id:'sleep', name:'Дълъг сън', desc:'+4 часа офлайн прогрес на ниво (основно 8 часа).', cost:l=>l+1, max:4},
+];
+
+const QUESTS = [
+  {t:'Ожъни 10 зърно', done:()=>S.run.grain>=10, r:{wood:10}},
+  {t:'Построй Нива', done:()=>S.b.field>=1, r:{grain:15}},
+  {t:'Построй Дърварска колиба', done:()=>S.b.lumber>=1, r:{wood:20}},
+  {t:'Построй Каменоломна', done:()=>S.b.quarry>=1, r:{grain:40}},
+  {t:'Продай стоки на Пазара за 15 злато', done:()=>S.run.gold>=15, r:{gold:10}},
+  {t:'Наеми Чирак, за да спреш да кликаш', done:()=>!!S.up.apprentice, r:{stone:40}},
+  {t:'Построй Мина. Миньорите ядат зърно, дръж нивите напред', done:()=>S.b.mine>=1, r:{grain:100}},
+  {t:'Построй Пещ и изкови 20 желязо', done:()=>S.run.iron>=20, r:{gold:40}},
+  {t:'Построй Стрелкова кула. Портата ще започне да се отбранява', done:()=>S.b.tower>=1, r:{stone:150}},
+  {t:'Удържи вълна 5 (носи скъпоценен камък)', done:()=>S.maxWave>=5, r:{gold:80}},
+  {t:'Построй Ковачница', done:()=>S.b.forge>=1, r:{iron:40}},
+  {t:'Построй Руническа зала', done:()=>S.b.hall>=1, r:{gold:150}},
+  {t:'Напиши първата си руна', done:()=>S.runes.length>=1, r:{tools:10}},
+  {t:'Удържи вълна 15', done:()=>S.maxWave>=15, r:{gems:2}},
+  {t:'Започни Ново поколение (раздел „Наследство“)', done:()=>S.gen>=2, r:{gold:100}},
+  {t:'Удържи вълна 30', done:()=>S.bestWave>=30, r:{gems:5}},
+  {t:'Удържи вълна 50', done:()=>S.bestWave>=50, r:{gems:10}},
+  {t:'Удържи вълна 100', done:()=>S.bestWave>=100, r:{gems:25}},
+];
+
+const zero = () => Object.fromEntries(RIDS.map(r=>[r,0]));
+function fresh(){
+  return {v:1, res:zero(), run:zero(), b:{}, up:{}, wave:1, waveT:0, hp:60, maxWave:0, bestWave:0,
+    hold:false, runes:[], runeSlots:2, gen:1, legacy:{pts:0, lv:{}}, quest:0, seen:{},
+    stats:{gemsEver:0, wins:0}, log:[], last:Date.now()};
+}
+
+let S = fresh();
+const flow = zero();   // production since last rate sample
+let rate = zero();      // smoothed net production per second
+let ui = {tab:'village', dyn:[], key:'', buyMax:false};
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const lv = id => S.legacy.lv[id]||0;
+const seen = id => !!S.seen[id];
+function fmt(n){
+  if (!isFinite(n)) return '∞';
+  const neg = n<0; n=Math.abs(n);
+  let s;
+  if (n<10) s=(Math.floor(n*10)/10).toString();
+  else if (n<1000) s=Math.floor(n).toString();
+  else {
+    const u=['K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
+    const e=Math.min(Math.floor(Math.log10(n)/3), u.length);
+    if (e>u.length-1+1) s=n.toExponential(2);
+    const v=n/1000**e;
+    s = e<=u.length ? v.toFixed(v<10?2:v<100?1:0)+u[e-1] : n.toExponential(2);
+  }
+  return (neg?'-':'')+s;
+}
+const fmtTime = s => s<60?`${Math.ceil(s)} с`:s<3600?`${Math.floor(s/60)} мин`:`${Math.floor(s/3600)} ч ${Math.floor(s%3600/60)} мин`;
+function upMult(key){ let m=1; for(const u of UPGRADES) if(S.up[u.id]&&u.mult&&u.mult[key]) m*=u.mult[key]; return m; }
+const prodMult = () => (1+0.25*lv('blood'))*(1+0.02*S.legacy.pts);
+const bMult = id => upMult(id)*prodMult();
+const clickAmt = a => a.amt*upMult('click')*2**lv('hands');
+const autoRate = () => S.up.apprentice3?25:S.up.apprentice2?5:S.up.apprentice?1:0;
+const price = r => RES[r].price*upMult('trade')*(1+0.2*lv('merchant'));
+const bCost = (id,n=S.b[id]||0) => Object.fromEntries(Object.entries(B[id].cost).map(([r,c])=>[r, r==='gems'?c:c*1.15**n]));
+const canPay = c => Object.entries(c).every(([r,v])=>S.res[r]>=v);
+function pay(c){ for(const [r,v] of Object.entries(c)) S.res[r]-=v; }
+function gain(r,v,isFlow=true){ S.res[r]+=v; if(v>0) S.run[r]+=v; if(isFlow) flow[r]+=v; if(v>0&&!S.seen['r_'+r]){S.seen['r_'+r]=true;} }
+const atk = () => (S.b.tower||0)*B.tower.atk*upMult('atk')*(1+0.4*lv('veterans'));
+const maxHp = () => (60+(S.b.wall||0)*B.wall.hp)*upMult('hp');
+const enemy = w => 8*1.115**(w-1);
+const dmgFor = w => { const e=enemy(w), a=atk(); return 2*e*e/(a+e); };
+const WAVE_T = 40;
+
+function log(msg, cls=''){ S.log.unshift({m:msg,c:cls}); S.log.length=Math.min(S.log.length,40); }
+function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('toasts').appendChild(t); setTimeout(()=>t.remove(),3500); }
+
+// ---------- simulation ----------
+function tick(dt){
+  // Apprentices repeat every unlocked manual action.
+  const ar = autoRate();
+  if (ar) for (const a of ACTIONS) if (!a.unlock||a.unlock()) gain(a.res, clickAmt(a)*ar*dt);
+
+  for (const b of BUILDINGS){
+    const n=S.b[b.id]||0; if(!n||!b.prod) continue;
+    let k=1;
+    if (b.cons) for (const [r,c] of Object.entries(b.cons)){ const need=c*n*dt; if(need>0) k=Math.min(k, S.res[r]/need); }
+    k=Math.max(0,Math.min(1,k));
+    if (b.cons) for (const [r,c] of Object.entries(b.cons)) gain(r, -c*n*dt*k);
+    for (const [r,p] of Object.entries(b.prod)) gain(r, p*n*bMult(b.id)*dt*k);
+    b.eff = k;
+  }
+  if (S.up.deep && S.b.mine) { S.gemDust=(S.gemDust||0)+S.b.mine*0.0004*dt; if(S.gemDust>=1){ const g=Math.floor(S.gemDust); S.gemDust-=g; gain('gems',g,false); S.stats.gemsEver+=g; } }
+
+  // Gate: a wave arrives every WAVE_T seconds once at least one tower stands.
+  if (S.b.tower){
+    S.hp=Math.min(maxHp(), S.hp+maxHp()*0.03*dt);
+    S.waveT+=dt;
+    while (S.waveT>=WAVE_T){ S.waveT-=WAVE_T; fight(); }
+  }
+}
+
+function fight(){
+  const w=S.wave, d=dmgFor(w);
+  S.hp-=d;
+  if (S.hp>0){
+    const g=3*w**1.5;
+    gain('gold', g, false);
+    let gm=0; if (w%5===0){ gm=1+Math.floor(w/25); gain('gems',gm,false); S.stats.gemsEver+=gm; }
+    S.stats.wins++;
+    S.maxWave=Math.max(S.maxWave,w); S.bestWave=Math.max(S.bestWave,w);
+    log(`Вълна ${w} удържана: +${fmt(g)} злато${gm?`, +${gm} скъпоценен камък`:''}`,'w');
+    if (!S.hold) S.wave++;
+  } else {
+    S.hp=maxHp()*0.3;
+    const back=Math.min(3,w-1); S.wave-=back;
+    log(`Вълна ${w} проби стената. Отстъпваш до вълна ${S.wave}.`,'l');
+  }
+}
+
+function runRunes(){
+  if (!S.b.hall) return;
+  for (const r of S.runes.slice(0,S.runeSlots)){
+    if (!r.on) continue;
+    const v=S.res[r.res];
+    if (!(r.op==='>'?v>r.val:v<r.val)) continue;
+    let ok=false;
+    if (r.act==='sellHalf') ok=sell(r.target, S.res[r.target]/2, true);
+    else if (r.act==='sellAll') ok=sell(r.target, S.res[r.target], true);
+    else if (r.act==='build') ok=build(r.target, false, true);
+    if (ok) r.fired=(r.fired||0)+1;
+  }
+}
+
+function checkQuests(){
+  while (S.quest<QUESTS.length && QUESTS[S.quest].done()){
+    const q=QUESTS[S.quest];
+    for (const [r,v] of Object.entries(q.r)){ gain(r,v,false); if(r==='gems') S.stats.gemsEver+=v; }
+    toast(`Цел изпълнена: ${q.t}`);
+    S.quest++;
+  }
+}
+
+// ---------- player actions ----------
+function doAction(id){ const a=ACTIONS.find(x=>x.id===id); gain(a.res, clickAmt(a)); }
+function build(id, max=false, quiet=false){
+  const b=B[id]; let n=0;
+  do {
+    if (b.max && (S.b[id]||0)>=b.max) break;
+    const c=bCost(id); if(!canPay(c)) break;
+    pay(c); S.b[id]=(S.b[id]||0)+1; n++;
+  } while (max && n<1000);
+  if (n && !quiet) render();
+  return n>0;
+}
+function buyUp(id){ const u=UPGRADES.find(x=>x.id===id); if(S.up[id]||!canPay(u.cost)) return; pay(u.cost); S.up[id]=true; if(id==='runeslots') S.runeSlots+=2; toast(`Ново: ${u.name}`); render(); }
+function sell(r, amt, quiet=false){
+  amt=Math.min(amt, S.res[r]); if(amt<=0) return false;
+  S.res[r]-=amt; gain('gold', amt*price(r), false);
+  if(!quiet) refresh();
+  return true;
+}
+function buyLegacy(id){
+  const L=LEGACY.find(x=>x.id===id), l=lv(id);
+  if (L.max && l>=L.max) return;
+  const c=L.cost(l); if (S.legacy.pts<c) return;
+  S.legacy.pts-=c; S.legacy.lv[id]=l+1; render();
+}
+const legacyGain = () => S.maxWave<15 ? 0 : Math.floor((S.maxWave/5)**1.3 + Math.sqrt(S.run.gold/1000));
+function newGeneration(){
+  const g=legacyGain(); if(!g) return;
+  const keep=lv('stones')>0;
+  const old=S, n=fresh();
+  n.gen=old.gen+1; n.legacy=old.legacy; n.legacy.pts+=g; n.bestWave=old.bestWave; n.quest=old.quest;
+  n.stats=old.stats; n.seen={}; n.hold=old.hold;
+  const h=lv('heirloom');
+  if (h){ n.b.field=2*h; n.b.lumber=2*h; n.res.grain=n.res.wood=n.res.stone=100*h; }
+  if (keep && old.b.hall){ n.b.hall=1; n.runes=old.runes; n.runeSlots=old.runeSlots; n.seen.hall=true; }
+  if (keep && old.up.runeslots){ n.up.runeslots=true; }
+  n.log=[{m:`Поколение ${n.gen} поема огнището. +${g} точки Наследство.`,c:'w'}];
+  S=n; save(); ui.tab='village'; render();
+  showModal(`<h2>Поколение ${S.gen}</h2><p>Децата ти поемат крепостта. Получи <b>${g}</b> точки Наследство. Похарчи ги в раздел „Наследство“.</p>`);
+}
+
+// ---------- save / load ----------
+function save(){ S.last=Date.now(); try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)); }catch(e){} }
+function merge(data){
+  const n=fresh();
+  for (const k of Object.keys(n)) if (data[k]!==undefined) n[k]=data[k];
+  n.res={...zero(),...data.res}; n.run={...zero(),...data.run};
+  n.legacy={pts:0,lv:{},...data.legacy}; n.stats={...fresh().stats,...data.stats};
+  return n;
+}
+function load(){
+  let raw=null; try{ raw=localStorage.getItem(SAVE_KEY); }catch(e){}
+  if (!raw) return;
+  try { S=merge(JSON.parse(raw)); } catch(e){ return; }
+  offline();
+}
+function offline(){
+  const cap=(8+4*lv('sleep'))*3600;
+  const away=Math.min((Date.now()-S.last)/1000, cap);
+  if (away<30) return;
+  const before={...S.res}, wins=S.stats.wins, wave=S.wave;
+  for (let t=0;t<away;t++){ tick(1); runRunes(); }
+  for (const r of RIDS) flow[r]=0;
+  const lines=RIDS.map(r=>[r,S.res[r]-before[r]]).filter(([,d])=>Math.abs(d)>=1)
+    .map(([r,d])=>`<li>${icon(r).replace('<svg','<svg width="16" height="16"')} ${RES[r].name}: ${d>0?'+':''}${fmt(d)}</li>`).join('');
+  const w=S.stats.wins-wins;
+  showModal(`<h2>Докато те нямаше</h2><p class="note">${fmtTime(away)} офлайн прогрес${away>=cap?' (максимумът)':''}.</p><ul>${lines||'<li>Нищо не се промени.</li>'}${w?`<li>Удържани вълни: ${w} (сега вълна ${S.wave}, преди ${wave})</li>`:''}</ul>`);
+}
+const exportCode = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+function importCode(code){
+  try { const d=JSON.parse(decodeURIComponent(escape(atob(code.trim())))); if(!d.res) throw 0; S=merge(d); save(); render(); toast('Записът е зареден.'); return true; }
+  catch(e){ toast('Кодът не е валиден.'); return false; }
+}
+
+// ---------- UI ----------
+function showModal(html, btns=[['Продължи',null]]){
+  $('mbody').innerHTML=html; const box=$('mbtns'); box.innerHTML='';
+  for (const [label,fn,cls] of btns){ const b=document.createElement('button'); b.className='btn '+(cls||''); b.textContent=label; b.onclick=()=>{ $('modal').classList.add('hidden'); fn&&fn(); }; box.appendChild(b); }
+  $('modal').classList.remove('hidden');
+}
+const costHtml = c => Object.entries(c).map(([r,v])=>`<span data-r="${r}" data-v="${v}">${icon(r).replace('<svg','<svg width="15" height="15" style="vertical-align:-2px"')} ${fmt(v)}</span>`).join('');
+function dyn(fn){ ui.dyn.push(fn); }
+
+function visibleBuildings(){ return BUILDINGS.filter(b=>{ if(S.seen[b.id]) return true; if(!b.unlock||b.unlock()){ S.seen[b.id]=true; return true; } return false; }); }
+function tabsList(){
+  const t=[['village','Селище']];
+  if (seen('quarry')||S.run.gold>0) t.push(['market','Пазар']);
+  if (UPGRADES.some(u=>u.unlock()) || Object.keys(S.up).length) t.push(['upgrades','Подобрения']);
+  if (S.b.tower) t.push(['gate','Порта']);
+  if (S.b.hall) t.push(['runes','Руни']);
+  if (S.bestWave>=10||S.gen>1) t.push(['legacy','Наследство']);
+  t.push(['save','Запис']);
+  return t;
+}
+function structKey(){
+  return [tabsList().map(t=>t[0]).join(), visibleBuildings().length, ACTIONS.filter(a=>!a.unlock||a.unlock()).length,
+    UPGRADES.filter(u=>!S.up[u.id]&&u.unlock()).map(u=>u.id).join(), RIDS.filter(r=>S.seen['r_'+r]).join(), S.quest, ui.tab].join('|');
+}
+
+function render(){
+  ui.dyn=[];
+  const tabs=tabsList(); if(!tabs.some(t=>t[0]===ui.tab)) ui.tab='village';
+  $('tabs').innerHTML=tabs.map(([id,n])=>`<button data-tab="${id}" class="${ui.tab===id?'on':''}">${n}</button>`).join('');
+  $('resbar').innerHTML=RIDS.filter(r=>S.seen['r_'+r]||S.res[r]>0).map(r=>`<div class="res" title="${RES[r].name}">${icon(r)}<span>${RES[r].name}</span><span class="v" id="rv_${r}"></span><span class="r" id="rr_${r}"></span></div>`).join('');
+  const q=QUESTS[S.quest];
+  $('goal').innerHTML = q ? `<b>Цел:</b> ${q.t}` : `<b>Цел:</b> Надмини най-добрата си вълна (${S.bestWave}).`;
+  const v=$('view'); v.innerHTML=VIEWS[ui.tab]();
+  ui.key=structKey();
+  refresh();
+}
+
+function refresh(){
+  $('gen').textContent=`Поколение ${S.gen} · Най-добра вълна ${S.bestWave}`;
+  for (const r of RIDS){
+    const el=$('rv_'+r); if(!el) continue;
+    el.textContent=fmt(S.res[r]);
+    const rr=$('rr_'+r), x=rate[r];
+    rr.textContent=Math.abs(x)>=0.01?`${x>0?'+':''}${fmt(x)}/с`:''; rr.className='r'+(x<0?' neg':'');
+  }
+  for (const el of document.querySelectorAll('.cost span[data-r]')) el.classList.toggle('no', S.res[el.dataset.r] < +el.dataset.v);
+  for (const f of ui.dyn) f();
+  drawScene();
+}
+
+const VIEWS = {
+  village(){
+    const acts=ACTIONS.filter(a=>!a.unlock||a.unlock());
+    const ar=autoRate();
+    dyn(()=>{ for(const b of BUILDINGS){ const btn=$('bb_'+b.id); if(!btn) continue; btn.disabled=!canPay(bCost(b.id))||(b.max&&(S.b[b.id]||0)>=b.max); const m=$('bm_'+b.id); if(m) m.disabled=btn.disabled; const e=$('be_'+b.id); if(e) e.textContent=b.cons&&S.b[b.id]&&b.eff<0.99?`Работи на ${Math.round(b.eff*100)}%: не стигат суровини`:''; } });
+    return `<div class="sect"><h2>Ръчна работа</h2>
+      ${ar?`<p class="note">Чираците повтарят всяко действие ${ar} път${ar>1?'и':''} в секунда.</p>`:''}
+      <div class="grid">${acts.map(a=>`<button class="btn main act" data-act="${a.id}">${a.name}<small>+${fmt(clickAmt(a))} ${RES[a.res].name.toLowerCase()}</small></button>`).join('')}</div></div>
+      <div class="sect"><h2>Сгради</h2><div class="grid">${visibleBuildings().map(bCard).join('')}</div></div>`;
+  },
+  market(){
+    dyn(()=>{ for(const r of SELLABLE){ const e=$('mp_'+r); if(e) e.textContent=`${fmt(price(r))} злато за 1 · имаш ${fmt(S.res[r])}`; } });
+    return `<div class="sect"><h2>Пазар</h2><p class="note">Продавай излишъка за злато. По-нататък руните могат да търгуват вместо теб.</p>
+      <div class="grid">${SELLABLE.filter(r=>S.seen['r_'+r]).map(r=>`<div class="card"><div class="hd"><h3>${icon(r).replace('<svg','<svg width="20" height="20" style="vertical-align:-3px"')} ${RES[r].name}</h3></div><p id="mp_${r}"></p>
+        <div class="row"><button class="btn sm" data-sell="${r}" data-f="0.1">10%</button><button class="btn sm" data-sell="${r}" data-f="0.5">Половината</button><button class="btn sm" data-sell="${r}" data-f="1">Всичко</button></div></div>`).join('')}</div></div>`;
+  },
+  upgrades(){
+    const open=UPGRADES.filter(u=>!S.up[u.id]&&u.unlock()), done=UPGRADES.filter(u=>S.up[u.id]);
+    dyn(()=>{ for(const u of open){ const b=$('ub_'+u.id); if(b) b.disabled=!canPay(u.cost); } });
+    return `<div class="sect"><h2>Подобрения</h2>${open.length?`<div class="grid">${open.map(u=>`<div class="card"><h3>${u.name}</h3><p>${u.desc}</p><div class="cost">${costHtml(u.cost)}</div><button class="btn" id="ub_${u.id}" data-up="${u.id}">Купи</button></div>`).join('')}</div>`:'<p class="note">Нови подобрения ще се появят, докато крепостта расте.</p>'}</div>
+      ${done.length?`<div class="sect"><h3>Притежавани</h3><p class="note">${done.map(u=>u.name).join(' · ')}</p></div>`:''}`;
+  },
+  gate(){
+    dyn(()=>{
+      const e=enemy(S.wave), d=dmgFor(S.wave), hp=maxHp();
+      $('g_wave').textContent=S.wave; $('g_atk').textContent=fmt(atk()); $('g_en').textContent=fmt(e);
+      $('g_hp').textContent=`${fmt(Math.max(0,S.hp))} / ${fmt(hp)}`; $('g_hpb').style.width=`${Math.max(0,S.hp)/hp*100}%`;
+      $('g_t').style.width=`${S.waveT/WAVE_T*100}%`; $('g_tt').textContent=`Следваща вълна след ${fmtTime(WAVE_T-S.waveT)}`;
+      const ok=d<S.hp;
+      $('g_pred').innerHTML=`Очаквани щети от вълна ${S.wave}: <b style="color:var(${ok?'--moss':'--bad'})">${fmt(d)}</b> ${ok?'(стената ще издържи)':'(стената няма да издържи)'}`;
+      $('g_log').innerHTML=S.log.slice(0,15).map(l=>`<div class="${l.c}">${l.m}</div>`).join('');
+    });
+    return `<div class="sect"><h2>Портата</h2>
+      <div class="stat"><div><small>Вълна</small><b id="g_wave"></b></div><div><small>Атака на кулите</small><b id="g_atk"></b></div><div><small>Сила на врага</small><b id="g_en"></b></div><div><small>Стена</small><b id="g_hp" style="font-size:20px"></b></div></div>
+      <div style="margin:12px 0"><div class="bar hp"><i id="g_hpb"></i></div></div>
+      <div class="note" id="g_tt"></div><div class="bar" style="margin:6px 0 10px"><i id="g_t"></i></div>
+      <p id="g_pred"></p>
+      <label class="row" style="margin-bottom:12px"><input type="checkbox" id="g_hold" ${S.hold?'checked':''} style="width:20px;height:20px"> Задръж на тази вълна (фармене без риск)</label>
+      <p class="note">Всяка удържана вълна дава злато. Всяка 5-та дава скъпоценен камък. Ако стената падне, отстъпваш 3 вълни. Кули и стени строиш в „Селище“.</p>
+      <h3 style="margin:14px 0 6px">Хроника</h3><div class="log" id="g_log"></div></div>`;
+  },
+  runes(){
+    const res=RIDS.map(r=>`<option value="${r}">${RES[r].name}</option>`).join('');
+    const opt=(list,val)=>list.map(([k,n])=>`<option value="${k}" ${k===val?'selected':''}>${n}</option>`).join('');
+    const rows=S.runes.map((r,i)=>{
+      const active=i<S.runeSlots;
+      const tg = r.act==='build' ? BUILDINGS.filter(b=>seen(b.id)&&!b.max).map(b=>[b.id,b.name]) : SELLABLE.map(x=>[x,RES[x].name]);
+      return `<div class="rule ${r.on&&active?'':'off'}" data-i="${i}">
+        <input type="checkbox" data-k="on" ${r.on?'checked':''} aria-label="Включена" style="width:20px;height:20px">
+        <span class="k">АКО</span><select data-k="res">${opt(RIDS.map(x=>[x,RES[x].name]),r.res)}</select>
+        <select data-k="op">${opt([['>','>'],['<','<']],r.op)}</select>
+        <input type="number" data-k="val" value="${r.val}" min="0">
+        <span class="k">ТО</span><select data-k="act">${opt([['sellHalf','продай половината'],['sellAll','продай всичко'],['build','построй']],r.act)}</select>
+        <select data-k="target">${opt(tg,r.target)}</select>
+        <button class="btn sm" data-del="${i}" aria-label="Изтрий">Изтрий</button>
+        <span class="f" id="rf_${i}">${active?'':'неактивна: няма свободен слот'}</span></div>`;
+    }).join('');
+    dyn(()=>S.runes.forEach((r,i)=>{ const e=$('rf_'+i); if(e&&i<S.runeSlots) e.textContent=`задействана ${fmt(r.fired||0)} пъти`; }));
+    const slotCost=S.runeSlots*2;
+    dyn(()=>{ const b=$('rs_buy'); if(b) b.disabled=S.res.gems<slotCost; });
+    return `<div class="sect"><h2>Руни</h2>
+      <p class="note">Руните се проверяват всяка секунда, отгоре надолу, и работят и докато те няма. Пример: АКО руда &gt; 500 ТО продай половината руда. Или: АКО камък &gt; 3000 ТО построй стена.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin:12px 0">${rows||'<p class="note">Още нямаш руни.</p>'}</div>
+      <div class="row"><button class="btn main" id="r_add" ${S.runes.length>=S.runeSlots?'disabled':''}>Нова руна</button>
+      <span class="note">Слотове: ${Math.min(S.runes.length,S.runeSlots)} / ${S.runeSlots}</span>
+      <button class="btn" id="rs_buy">Още 1 слот (${slotCost} ${icon('gems').replace('<svg','<svg width="15" height="15" style="vertical-align:-2px"')})</button></div></div>`;
+  },
+  legacy(){
+    const g=legacyGain();
+    dyn(()=>{ for(const L of LEGACY){ const b=$('lb_'+L.id); if(b) b.disabled=S.legacy.pts<L.cost(lv(L.id))||(L.max&&lv(L.id)>=L.max); } const p=$('l_gain'); if(p) p.textContent=legacyGain(); });
+    return `<div class="sect"><h2>Наследство</h2>
+      <div class="stat"><div><small>Точки Наследство</small><b>${S.legacy.pts}</b></div><div><small>Ще получиш сега</small><b id="l_gain">${g}</b></div><div><small>Поколение</small><b>${S.gen}</b></div></div>
+      <p class="note" style="margin-top:10px">Новото поколение започва крепостта отначало, но пази Наследството, целите и рекорда. Точките идват от най-високата вълна в това поколение (поне 15) и спечеленото злато. Всяка непохарчена точка дава +2% производство.</p>
+      <button class="btn main" id="l_go" ${g?'':'disabled'}>Започни ново поколение</button></div>
+      <div class="sect"><h2>Дарове на рода</h2><div class="grid">${LEGACY.map(L=>{ const l=lv(L.id), mx=L.max&&l>=L.max; return `<div class="card"><div class="hd"><h3>${L.name}</h3><span class="n">ниво ${l}${L.max?` / ${L.max}`:''}</span></div><p>${L.desc}</p><button class="btn" id="lb_${L.id}" data-leg="${L.id}">${mx?'Максимум':`Купи за ${L.cost(l)} т.`}</button></div>`; }).join('')}</div></div>`;
+  },
+  save(){
+    return `<div class="sect"><h2>Запис</h2><p class="note">Играта се записва автоматично в този браузър на всеки 10 секунди. Кодът по-долу е резервно копие: копирай го и го постави на друго устройство, за да продължиш там.</p>
+      <textarea id="s_code" readonly>${exportCode()}</textarea>
+      <div class="row" style="margin:8px 0 20px"><button class="btn" id="s_copy">Копирай кода</button></div>
+      <h3>Зареди от код</h3><textarea id="s_in" placeholder="Постави код тук"></textarea>
+      <div class="row" style="margin:8px 0 20px"><button class="btn" id="s_load">Зареди</button></div>
+      <h3>Започни отначало</h3><p class="note">Изтрива всичко, включително Наследството.</p><button class="btn" id="s_reset">Изтрий записа</button></div>`;
+  },
+};
+
+function bCard(b){
+  const n=S.b[b.id]||0, m=bMult(b.id);
+  const prod=b.prod?Object.entries(b.prod).map(([r,p])=>`<span class="p">+${fmt(p*m)} ${RES[r].name.toLowerCase()}/с</span>`).join(', '):'';
+  const cons=b.cons?' · '+Object.entries(b.cons).map(([r,c])=>`<span class="c">−${fmt(c)} ${RES[r].name.toLowerCase()}/с</span>`).join(', '):'';
+  const def=b.atk?`<span class="p">+${fmt(b.atk*upMult('atk')*(1+0.4*lv('veterans')))} атака</span>`:b.hp?`<span class="p">+${fmt(b.hp*upMult('hp'))} здравина</span>`:'';
+  const full=b.max&&n>=b.max;
+  return `<div class="card"><div class="hd"><h3>${b.name}</h3><span class="n">${n}</span></div><p>${b.desc}</p>
+    <div class="line">${prod||def}${cons} ${b.prod?'<small class="note">(всяка)</small>':''}</div>
+    <div class="note" id="be_${b.id}" style="color:var(--bad)"></div>
+    ${full?'<p>Построена.</p>':`<div class="cost">${costHtml(bCost(b.id))}</div><div class="row"><button class="btn" id="bb_${b.id}" data-build="${b.id}">Построй</button>${b.max?'':`<button class="btn sm" id="bm_${b.id}" data-buildmax="${b.id}">Максимум</button>`}</div>`}</div>`;
+}
+
+// ---------- scene ----------
+// Simple illustrated view of the hold; it grows with the player's buildings.
+function drawScene(){
+  const svg=$('scene'); const n=id=>Math.min(S.b[id]||0,12);
+  const key=['field','lumber','quarry','mine','smelter','forge','tower','wall','hall'].map(n).join()+'|'+(S.b.tower?Math.floor(S.waveT/4):'');
+  if (svg.dataset.k===key) return; svg.dataset.k=key;
+  let s=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1622"/><stop offset="1" stop-color="#3a2a22"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffb35c" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1200" height="300" fill="url(#sky)"/>
+    <circle cx="1030" cy="60" r="26" fill="#e9dcc0" opacity=".85"/>
+    <path d="M0 210 L120 120 L210 170 L330 60 L470 175 L560 110 L700 200 L820 90 L960 180 L1080 120 L1200 190 V300 H0Z" fill="#2a2320"/>
+    <path d="M330 60 L360 85 L340 82 L320 95 L300 80Z M820 90 L850 115 L828 110 L810 122 L792 108Z" fill="#cfc7bb" opacity=".8"/>
+    <path d="M0 240 L200 200 L420 230 L640 205 L900 235 L1200 215 V300 H0Z" fill="#221c17"/>
+    <rect y="262" width="1200" height="38" fill="#1a1511"/>`;
+  // Mountain gate carved into the rock (always present).
+  s+=`<path d="M520 262 V200 Q600 150 680 200 V262Z" fill="#14100d" stroke="#5b4a3a" stroke-width="4"/><path d="M560 262 V215 Q600 185 640 215 V262Z" fill="#3b2a1d"/>`;
+  if (n('hall')) s+=`<path d="M570 150 L600 120 L630 150Z" fill="#5c7f99"/><circle cx="600" cy="140" r="5" fill="#9fd4f0"/>`;
+  // Fields on the left meadow.
+  for (let i=0;i<n('field');i++){ const x=20+(i%6)*44, y=250-Math.floor(i/6)*14; s+=`<rect x="${x}" y="${y}" width="40" height="10" fill="#8a7a3a"/><path d="M${x+4} ${y} v-4 M${x+14} ${y} v-5 M${x+24} ${y} v-4 M${x+34} ${y} v-5" stroke="#d9b65a" stroke-width="2"/>`; }
+  // Lumber huts with pines.
+  for (let i=0;i<n('lumber');i++){ const x=300+i*26; s+=`<path d="M${x} 240 l10 -26 l10 26z" fill="#2f4a2c"/>`; }
+  if (n('lumber')) s+=`<rect x="300" y="244" width="30" height="16" fill="#5a3b24"/><path d="M296 244 l19 -12 l19 12z" fill="#3b2414"/>`;
+  // Quarries cut into the right slope.
+  for (let i=0;i<n('quarry');i++){ const x=760+i*18; s+=`<rect x="${x}" y="${236-i%3*6}" width="14" height="10" fill="#8d8a84"/>`; }
+  // Mine entrances with lanterns.
+  for (let i=0;i<n('mine');i++){ const x=470+i*14; s+=`<path d="M${x} 262 v-14 q5 -6 10 0 v14z" fill="#0d0a08" stroke="#5b4a3a" stroke-width="2"/><circle cx="${x+5}" cy="244" r="2" fill="#ffc46b"/>`; }
+  // Smelters and forges: glowing chimneys.
+  for (let i=0;i<n('smelter')+n('forge');i++){ const x=700+i*22, f=i>=n('smelter'); s+=`<rect x="${x}" y="236" width="16" height="26" fill="${f?'#4a3a30':'#3c3029'}"/><circle cx="${x+8}" cy="250" r="14" fill="url(#glow)"/><rect x="${x+5}" y="244" width="6" height="8" fill="#ffb35c"/>`; }
+  // Walls and towers flank the gate.
+  const w=n('wall'); if (w) s+=`<rect x="440" y="${250-Math.min(w,8)*3}" width="320" height="${12+Math.min(w,8)*3}" fill="#4d4239" stroke="#2a221c"/>`;
+  for (let i=0;i<n('tower');i++){ const side=i%2?1:-1, k=Math.floor(i/2), x=600+side*(110+k*34)-12; s+=`<rect x="${x}" y="196" width="24" height="66" fill="#5b4f45" stroke="#2a221c"/><path d="M${x-4} 196 h32 v-8 h-6 v4 h-6 v-4 h-8 v4 h-6 v-4 h-6z" fill="#5b4f45"/><rect x="${x+9}" y="210" width="6" height="10" fill="#ffc46b"/>`; }
+  // Approaching goblins while a wave is on its way.
+  if (S.b.tower){ const p=S.waveT/WAVE_T; for (let i=0;i<5;i++){ const x=1180-p*420+i*16; s+=`<circle cx="${x}" cy="${254-i%2*3}" r="5" fill="#6d8a3a"/><circle cx="${x-2}" cy="${252-i%2*3}" r="1.2" fill="#ffdf6b"/>`; } }
+  svg.innerHTML=s;
+}
+
+// ---------- events ----------
+document.addEventListener('click', e=>{
+  const t=e.target.closest('button'); if(!t) return;
+  const d=t.dataset;
+  if (d.tab){ ui.tab=d.tab; render(); }
+  else if (d.act){ doAction(d.act); refresh(); }
+  else if (d.build) build(d.build);
+  else if (d.buildmax) build(d.buildmax, true);
+  else if (d.up) buyUp(d.up);
+  else if (d.sell) sell(d.sell, S.res[d.sell]*+d.f);
+  else if (d.leg) buyLegacy(d.leg);
+  else if (d.del!==undefined){ S.runes.splice(+d.del,1); render(); }
+  else if (t.id==='r_add'){ S.runes.push({on:true,res:'ore',op:'>',val:500,act:'sellHalf',target:'ore',fired:0}); render(); }
+  else if (t.id==='rs_buy'){ const c=S.runeSlots*2; if(S.res.gems>=c){ S.res.gems-=c; S.runeSlots++; render(); } }
+  else if (t.id==='l_go') showModal(`<h2>Ново поколение?</h2><p>Крепостта започва отначало. Пазиш Наследството, целите и рекорда. Получаваш <b>${legacyGain()}</b> точки.</p>`, [['Да, предай огнището',newGeneration,'main'],['Не още',null]]);
+  else if (t.id==='s_copy'){ const c=$('s_code'); c.select(); navigator.clipboard?.writeText(c.value).then(()=>toast('Кодът е копиран.'),()=>toast('Маркирай кода и го копирай ръчно.')); }
+  else if (t.id==='s_load') importCode($('s_in').value);
+  else if (t.id==='s_reset') showModal('<h2>Изтриване на записа?</h2><p>Всичко ще бъде загубено, включително Наследството.</p>', [['Изтрий всичко',()=>{ S=fresh(); save(); render(); },'main'],['Отказ',null]]);
+});
+document.addEventListener('change', e=>{
+  const t=e.target;
+  if (t.id==='g_hold'){ S.hold=t.checked; return; }
+  const row=t.closest('.rule'); if(!row) return;
+  const r=S.runes[+row.dataset.i], k=t.dataset.k;
+  if (k==='on') r.on=t.checked; else if (k==='val') r.val=Math.max(0,+t.value||0); else r[k]=t.value;
+  if (k==='act'){ r.target = r.act==='build' ? (BUILDINGS.find(b=>seen(b.id)&&!b.max)||B.field).id : 'ore'; render(); }
+  else if (k==='on') render();
+});
+
+// ---------- main loop ----------
+let lastT=performance.now(), acc=0, rateT=0, saveT=0, keyT=0;
+function loop(){
+  const now=performance.now(); let dt=(now-lastT)/1000; lastT=now;
+  dt=Math.min(dt, 3600);   // a background tab can sleep; catch up in one-second steps
+  while (dt>1){ tick(1); runRunes(); dt-=1; }
+  tick(dt); acc+=dt; rateT+=dt; saveT+=dt; keyT+=dt;
+  if (acc>=1){ acc=0; runRunes(); checkQuests(); }
+  if (rateT>=1){ for(const r of RIDS){ rate[r]=rate[r]*0.5+flow[r]/rateT*0.5; flow[r]=0; } rateT=0; }
+  if (saveT>=10){ saveT=0; save(); }
+  if (keyT>=0.5){ keyT=0; if(structKey()!==ui.key) render(); else refresh(); }
+}
+load();
+render();
+setInterval(loop, 100);
+addEventListener('beforeunload', save);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) save(); });
+}
+</script>
+</body>
+</html>
