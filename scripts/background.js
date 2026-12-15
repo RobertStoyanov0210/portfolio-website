@@ -108,12 +108,21 @@ function drawStaticBackground() {
   context.restore();
 }
 
-function resizeCanvas() {
+let pixelRatio = 1;
+
+function resizeCanvas({ force = false } = {}) {
   if (!context) return;
 
-  canvasWidth = document.documentElement.clientWidth;
-  canvasHeight = document.documentElement.clientHeight;
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const nextWidth = document.documentElement.clientWidth;
+  const nextHeight = document.documentElement.clientHeight;
+  const nextPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+  // Mobile browsers fire resize while scrolling; skip the rebuild when nothing changed.
+  if (!force && nextWidth === canvasWidth && nextHeight === canvasHeight && nextPixelRatio === pixelRatio) return;
+
+  canvasWidth = nextWidth;
+  canvasHeight = nextHeight;
+  pixelRatio = nextPixelRatio;
 
   canvas.width = Math.round(canvasWidth * pixelRatio);
   canvas.height = Math.round(canvasHeight * pixelRatio);
@@ -206,17 +215,13 @@ function handleMotionPreference() {
   if (!reduceMotion.matches) startAnimation();
 }
 
-function start() {
-  refreshThemeColors();
-  resizeCanvas();
-  startAnimation();
-}
-
+// Called after a theme change: only the colors change, so repaint without rebuilding the grid.
 export function refreshBackground() {
-  stopAnimation();
+  if (!context) return;
+
   refreshThemeColors();
-  resizeCanvas();
-  startAnimation();
+  renderStaticBackground();
+  drawStaticBackground();
 }
 
 export function initBackground() {
@@ -231,8 +236,9 @@ export function initBackground() {
 
   if (!context || !staticContext) return;
 
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+  refreshThemeColors();
+  resizeCanvas({ force: true });
+  startAnimation();
 
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimeout);

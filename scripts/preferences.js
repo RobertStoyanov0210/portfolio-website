@@ -1,93 +1,77 @@
-import { bulgarianTranslations } from './translations.js';
+import { createTranslator, LANGUAGES } from './i18n.js';
 import { getPreference, savePreference } from './storage.js';
 
+// Keep these keys in sync with the inline script in index.html's <head>.
 const LANGUAGE_KEY = 'portfolio-language';
 const THEME_KEY = 'portfolio-theme';
+const THEMES = ['dark', 'light'];
+
+const pick = (value, allowed, fallback) => (allowed.includes(value) ? value : fallback);
+const browserLanguage = () => (navigator.language?.toLowerCase().startsWith('bg') ? 'bg' : 'en');
+const otherOf = (value, [first, second]) => (value === first ? second : first);
 
 export function initPreferences({ onThemeChange = () => {} } = {}) {
   const root = document.documentElement;
+  const i18n = createTranslator();
   const languageToggle = document.getElementById('language-toggle');
+  const languageLabel = languageToggle?.querySelector('.control-label');
   const themeToggle = document.getElementById('theme-toggle');
-  const englishThemeLabels = {
-    light: themeToggle?.getAttribute('aria-label'),
-    dark: themeToggle?.dataset.darkLabel
-  };
-  const englishTitle = document.title;
-  const textContent = [...document.querySelectorAll('[data-i18n]')].map((element) => ({
-    element,
-    key: element.dataset.i18n,
-    english: element.textContent.trim()
-  }));
-  const ariaLabels = [...document.querySelectorAll('[data-i18n-aria-label]')].map((element) => ({
-    element,
-    key: element.dataset.i18nAriaLabel,
-    english: element.getAttribute('aria-label')
-  }));
+  const themeColorMetas = document.querySelectorAll('meta[name="theme-color"]');
+  const systemLight = window.matchMedia('(prefers-color-scheme: light)');
 
-  let language = getPreference(LANGUAGE_KEY, 'bg');
-  let theme = getPreference(THEME_KEY, 'dark');
+  // The head script already picked the theme, so read it back instead of deciding twice.
+  let theme = pick(root.dataset.theme, THEMES, 'dark');
+  const language = pick(getPreference(LANGUAGE_KEY), LANGUAGES, browserLanguage());
 
-  if (!['bg', 'en'].includes(language)) language = 'bg';
-  if (!['dark', 'light'].includes(theme)) theme = 'dark';
-
-  function updateLabels() {
-    const isBulgarian = language === 'bg';
-    const isDark = theme === 'dark';
-    const languageLabel = languageToggle?.querySelector('.control-label');
-
-    if (languageLabel) languageLabel.textContent = isBulgarian ? 'EN' : 'BG';
-
-    if (languageToggle) {
-      languageToggle.title = languageToggle.getAttribute('aria-label');
-    }
+  function updateControls() {
+    if (languageLabel) languageLabel.textContent = otherOf(i18n.language, LANGUAGES).toUpperCase();
+    if (languageToggle) languageToggle.title = languageToggle.getAttribute('aria-label');
 
     if (themeToggle) {
-      const label = isBulgarian
-        ? bulgarianTranslations[isDark ? 'theme_light_label' : 'theme_dark_label']
-        : englishThemeLabels[isDark ? 'light' : 'dark'];
-
+      const label = i18n.translate(theme === 'dark' ? 'theme_light_label' : 'theme_dark_label');
       themeToggle.setAttribute('aria-label', label);
       themeToggle.title = label;
     }
   }
 
-  function applyLanguage(nextLanguage) {
-    language = nextLanguage === 'en' ? 'en' : 'bg';
-    root.lang = language;
-    document.title = language === 'bg' ? bulgarianTranslations.title : englishTitle;
-
-    textContent.forEach(({ element, key, english }) => {
-      element.textContent = language === 'bg' ? (bulgarianTranslations[key] ?? english) : english;
-    });
-
-    ariaLabels.forEach(({ element, key, english }) => {
-      element.setAttribute(
-        'aria-label',
-        language === 'bg' ? (bulgarianTranslations[key] ?? english) : english
-      );
-    });
-
-    savePreference(LANGUAGE_KEY, language);
-    updateLabels();
+  function syncThemeColor() {
+    const color = getComputedStyle(root).getPropertyValue('--canvas-background').trim();
+    themeColorMetas.forEach((meta) => { meta.content = color; });
   }
 
-  function applyTheme(nextTheme, notify = true) {
-    theme = nextTheme === 'light' ? 'light' : 'dark';
-    root.dataset.theme = theme;
-    savePreference(THEME_KEY, theme);
-    updateLabels();
+  function applyLanguage(nextLanguage) {
+    i18n.setLanguage(nextLanguage);
+    updateControls();
+    root.classList.remove('i18n-pending');
+  }
 
-    if (notify) onThemeChange();
+  function applyTheme(nextTheme) {
+    if (nextTheme === theme) return;
+
+    theme = nextTheme;
+    root.dataset.theme = theme;
+    updateControls();
+    syncThemeColor();
+    onThemeChange();
   }
 
   languageToggle?.addEventListener('click', () => {
-    applyLanguage(language === 'bg' ? 'en' : 'bg');
+    const next = otherOf(i18n.language, LANGUAGES);
+    savePreference(LANGUAGE_KEY, next);
+    applyLanguage(next);
   });
 
   themeToggle?.addEventListener('click', () => {
-    applyTheme(theme === 'dark' ? 'light' : 'dark');
+    const next = otherOf(theme, THEMES);
+    savePreference(THEME_KEY, next);
+    applyTheme(next);
   });
 
-  applyTheme(theme, false);
+  // Follow the operating system's theme until the visitor picks one on the site.
+  systemLight.addEventListener('change', (event) => {
+    if (!getPreference(THEME_KEY)) applyTheme(event.matches ? 'light' : 'dark');
+  });
+
   applyLanguage(language);
+  syncThemeColor();
 }

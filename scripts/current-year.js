@@ -1,5 +1,8 @@
 export function initCurrentYear() {
-  const year = document.querySelector('.current-year');
+  const year = String(new Date().getFullYear());
 
-  if (year) year.textContent = new Date().getFullYear();
+  document.querySelectorAll('.current-year').forEach((element) => {
+    element.textContent = year;
+    element.setAttribute('datetime', year);
+  });
 }
