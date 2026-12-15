@@ -609,6 +609,58 @@ header {
   height: 16px;
 }
 
+.channel-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.channel-column .channel-card {
+  flex: 1;
+}
+
+.channel-socials[role="list"] {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.channel-social {
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--background-color);
+  color: var(--text-color);
+  transition: var(--transition-colors), transform 0.22s var(--ease-out-back);
+}
+
+.channel-social .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.channel-social:hover,
+.channel-social:focus-visible {
+  transform: translateY(-3px);
+  color: #fff;
+  border-color: transparent;
+}
+
+.channel-social--youtube:hover,
+.channel-social--youtube:focus-visible { background: #c9002b; }
+
+.channel-social--instagram:hover,
+.channel-social--instagram:focus-visible { background: linear-gradient(45deg, #f58529, #dd2a7b 50%, #8134af); }
+
+.channel-social--facebook:hover,
+.channel-social--facebook:focus-visible { background: #1877f2; }
+
+.channel-social--tiktok:hover,
+.channel-social--tiktok:focus-visible { background: #111; box-shadow: -2px -2px 0 #25f4ee, 2px 2px 0 #fe2c55; }
+
 /* Footer Styling */
 .footer {
   text-align: center;
