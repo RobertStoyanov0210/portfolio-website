@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+/* Fonts are loaded with <link> tags in index.html so they download in parallel with this file. */
 
 :root {
   color-scheme: dark;
@@ -13,6 +13,16 @@
   --dot-color: rgba(255, 255, 255, 0.3);
   --star-lightness: 70%;
   --shadow-color: rgba(0, 0, 0, 0.28);
+
+  /* Shared design tokens */
+  --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --ease-out-back: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-colors: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  --focus-ring: 3px solid color-mix(in srgb, var(--primary-color) 45%, transparent);
+  --tap-size: 44px;
   --classic-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3v22l6-5 4 9 4-2-4-8h8L4 3Z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3;
   --classic-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M12 2a2 2 0 0 0-2 2v12l-2.4-2.4a2.6 2.6 0 0 0-3.7 3.7l6.7 9.3a6 6 0 0 0 4.9 2.4H22a6 6 0 0 0 6-6v-9a2 2 0 0 0-4 0v-2a2 2 0 0 0-4 0v-2a2 2 0 0 0-4 0V4a2 2 0 0 0-2-2h-2Z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 12 3;
 }
@@ -32,15 +42,14 @@
   --shadow-color: rgba(18, 24, 31, 0.14);
 }
 
-
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family);
   background-color: var(--background-color);
   color: var(--text-color);
   margin: 0;
   min-width: 320px;
   cursor: var(--classic-cursor-default), default;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: var(--transition-colors);
 }
 
 a,
@@ -48,14 +57,34 @@ button {
   cursor: var(--classic-cursor-pointer), pointer;
 }
 
+/* One focus style for every interactive element */
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Lists used for layout (they keep list semantics via role="list") */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hides the page until Bulgarian text is applied, to avoid a flash of English.
+   The inline head script removes this after 1.5s even if JavaScript fails. */
+.i18n-pending .content-wrapper {
+  visibility: hidden;
+}
+
 .section {
   max-width: 900px;
   margin: 40px auto;
   padding: 20px;
   background-color: var(--background-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   box-shadow: 0 4px 10px var(--shadow-color);
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  transition: var(--transition-colors);
 }
 
 h1,
@@ -63,6 +92,7 @@ h2,
 h3 {
   color: var(--primary-color);
   margin-bottom: 15px;
+  text-wrap: balance;
 }
 
 h1 {
@@ -82,12 +112,19 @@ h3 {
   font-size: 1.5em;
 }
 
-/* SVG */
-svg {
-  fill: currentColor;
+/* Icons: <svg class="icon"><use href="#icon-NAME" /></svg>, symbols live in the sprite in index.html */
+.icon {
   width: 20px;
   height: 20px;
-  filter: grayscale(1);
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 /* Canvas styles */
@@ -122,7 +159,7 @@ svg {
   color: var(--text-color);
   background: var(--card-background);
   box-shadow: 0 4px 12px var(--shadow-color);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: var(--transition-colors), transform 0.2s ease;
 }
 
 .control-button:hover,
@@ -133,19 +170,14 @@ svg {
   transform: translateY(-2px);
 }
 
-.control-button:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--primary-color) 45%, transparent);
-  outline-offset: 3px;
-}
-
-.control-button svg {
+.control-button .icon {
   width: 19px;
   height: 19px;
 }
 
 .control-label {
   min-width: 18px;
-  font: 700 12px/1 'Inter', sans-serif;
+  font: 700 12px/1 var(--font-family);
   letter-spacing: 0.02em;
 }
 
@@ -177,28 +209,16 @@ header {
 
 
 .greeting-status {
-  margin-bottom: 10px;
+  margin: 0 0 10px;
 }
 
 .status-content {
-  position: relative;
   display: inline-flex;
   align-items: center;
   font-size: 0.9em;
   color: var(--online-color);
   padding: 2px 6px;
-  z-index: 1;
-}
-
-.status-content::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   background-color: var(--background-color);
-  z-index: -1;
   border-radius: 4px;
 }
 
@@ -230,13 +250,10 @@ header {
 
 .main-heading {
   font-size: 3.5em;
-  /* Larger, more impactful */
   margin-bottom: 20px;
   color: var(--text-color);
-  /* Ensures text color contrast */
 }
 
-/* Specific highlight for name (similar to example) */
 .hero-highlight {
   color: var(--primary-color);
 }
@@ -261,36 +278,30 @@ header {
   align-items: center;
   padding: 10px 20px;
   border: 1px solid var(--border-color);
-  border-radius: 50px;
-  /* Pill shape */
+  border-radius: var(--radius-pill);
   text-decoration: none;
   color: var(--text-color);
   background-color: var(--card-background);
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: var(--transition-colors);
 }
 
-.social-button:hover {
+.social-button:hover,
+.social-button:focus-visible {
   background-color: var(--hover-background);
   border-color: var(--primary-color);
 }
 
 /* Timeline Styling */
-.timeline {
+.timeline[role="list"] {
   position: relative;
   padding-left: 35px;
-  /* Increased padding for better spacing */
   border-left: 3px solid var(--border-color);
-  /* Thicker line */
 }
 
 .timeline-item {
   margin-bottom: 40px;
-  /* More space between items */
   position: relative;
-  opacity: 1;
-  transform: translateY(0);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  /* Animation properties */
 }
 
 .timeline-animations .timeline-item {
@@ -307,52 +318,40 @@ header {
   content: '';
   position: absolute;
   left: -50px;
-  /* Adjust to align with the line */
   top: 8px;
-  /* Vertical alignment */
   width: 20px;
-  /* Larger circle */
   height: 20px;
-  /* Larger circle */
   background-color: var(--primary-color);
   border-radius: 50%;
+  /* The border matches the page background so the dot sits on top of the line */
   border: 4px solid var(--background-color);
-  /* Thicker border, matches background to cover line */
   box-shadow: 0 0 0 4px var(--primary-color);
-  /* Subtle glow effect */
   transition: transform 0.3s ease-in-out;
-  /* For hover/active state */
 }
 
 .timeline-item:hover::before {
   transform: scale(1.2);
-  /* Pop out on hover */
 }
 
 .timeline-date {
   font-weight: 700;
-  /* Bolder date */
   color: var(--primary-color);
-  margin-bottom: 8px;
-  /* More space */
+  margin: 0 0 8px;
   font-size: 1.1em;
-  /* Larger date font */
 }
 
 .timeline-content {
   background-color: var(--background-color);
-  /* Lighter background for content card */
   padding: 15px 20px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-color);
   box-shadow: 0 4px 8px var(--shadow-color);
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  transition: var(--transition-colors);
 }
 
 .timeline-content h3 {
   margin-top: 0;
   margin-bottom: 10px;
-  /* More space */
   color: var(--text-color);
   font-size: 1.4em;
   font-weight: 600;
@@ -366,7 +365,6 @@ header {
 .timeline-content ul {
   margin: 0;
   padding-left: 25px;
-  /* More padding for list items */
   list-style-type: disc;
   color: var(--text-color);
 }
@@ -401,7 +399,7 @@ header {
   border-bottom: 1px solid var(--border-color);
 }
 
-.skills-group-header > svg {
+.skills-group-header > .icon {
   width: 26px;
   height: 26px;
   flex: 0 0 26px;
@@ -426,17 +424,17 @@ header {
 .tech-item {
   background-color: var(--card-background);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 15px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  transition: var(--transition-colors), transform 0.25s var(--ease-out-back);
 }
 
-.tech-item > svg {
+.tech-item > .icon {
   width: 32px;
   height: 32px;
   color: var(--text-color);
@@ -460,10 +458,10 @@ header {
   gap: 24px;
   padding: 24px;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--card-background);
   box-shadow: 0 4px 12px var(--shadow-color);
-  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: var(--transition-colors);
 }
 
 .production-copy {
@@ -478,17 +476,17 @@ header {
   line-height: 1.65;
 }
 
-.production-tools {
+.production-tools[role="list"] {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
 }
 
-.production-tools span {
+.production-tools li {
   padding: 6px 10px;
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--background-color);
   font-size: 0.78rem;
   font-weight: 600;
@@ -499,12 +497,12 @@ header {
   align-items: center;
   gap: 9px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #c9002b;
   color: #fff;
   text-decoration: none;
   font-weight: 700;
-  transition: background-color 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
+  transition: var(--transition-colors), transform 0.22s var(--ease-out-back);
 }
 
 .youtube-link:hover,
@@ -515,18 +513,17 @@ header {
 }
 
 .youtube-link:focus-visible {
-  outline: 3px solid color-mix(in srgb, #ff4066 55%, transparent);
-  outline-offset: 3px;
+  outline-color: color-mix(in srgb, #ff4066 55%, transparent);
 }
 
-.youtube-link svg {
+.youtube-link .icon {
   width: 22px;
   height: 22px;
 }
 
 .youtube-link-arrow {
   display: inline-block;
-  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.24s var(--ease-out-back);
 }
 
 .youtube-link:hover .youtube-link-arrow,
@@ -549,7 +546,7 @@ header {
   overflow-wrap: anywhere;
 }
 
-.channel-mark svg {
+.channel-mark .icon {
   width: 68px;
   height: 68px;
 }
@@ -565,13 +562,11 @@ header {
   margin-top: 40px;
   font-size: 0.9em;
   color: var(--text-color);
-  margin-left: auto;
-  margin-right: auto;
-  width: 50%;
-  border-radius: 8px 8px 0 0;
+  margin-inline: auto;
+  max-width: 480px;
 }
 
-/* Media Queries for Responsiveness (Basic Example) */
+/* Small screens */
 @media (max-width: 768px) {
   .site-controls {
     top: 12px;
@@ -580,8 +575,8 @@ header {
   }
 
   .control-button {
-    width: 42px;
-    height: 42px;
+    width: var(--tap-size);
+    height: var(--tap-size);
   }
 
   header {
@@ -599,12 +594,10 @@ header {
   }
 
   .social-button {
-    width: 44px;
-    height: 44px;
+    width: var(--tap-size);
+    height: var(--tap-size);
     padding: 0;
-    margin: 0;
     justify-content: center;
-    box-sizing: border-box;
   }
 
   .section {
@@ -612,7 +605,7 @@ header {
     padding: 15px;
   }
 
-  .timeline {
+  .timeline[role="list"] {
     padding-left: 34px;
   }
 
@@ -667,5 +660,21 @@ header {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .status-dot {
+    animation: none;
+  }
+}
+
+@media print {
+  #background-canvas,
+  .site-controls {
+    display: none;
+  }
+
+  .timeline-item {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

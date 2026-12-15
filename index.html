@@ -2,77 +2,167 @@
 <html lang="en" data-theme="dark">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Robert Stoyanov | Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=20260828">
+  <meta name="description" data-i18n-content="description"
+    content="Robert Stoyanov, HR technology specialist and web developer in Sofia. I connect people with tools and systems that make their everyday work simpler.">
+  <meta name="author" content="Robert Stoyanov">
+  <link rel="canonical" href="https://rstoyanov.com/">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#101010" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://rstoyanov.com/">
+  <meta property="og:title" content="Robert Stoyanov | Portfolio">
+  <meta property="og:description"
+    content="HR technology specialist and web developer in Sofia. I speak technology, but I think about people.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bg_BG">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Robert Stoyanov",
+      "url": "https://rstoyanov.com/",
+      "jobTitle": "HR Technology Specialist",
+      "address": { "@type": "PostalAddress", "addressLocality": "Sofia", "addressCountry": "BG" },
+      "sameAs": [
+        "https://www.linkedin.com/in/robert-stoyanov-757424209/",
+        "https://github.com/RobertStoyanov0210",
+        "https://www.youtube.com/@SemeistvoStoyanovi"
+      ]
+    }
+  </script>
+
+  <!-- Runs before first paint so the saved or system theme and language apply without a flash.
+       Keep the storage keys in sync with scripts/preferences.js. -->
+  <script>
+    (() => {
+      const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+      const root = document.documentElement;
+      const theme = read('portfolio-theme');
+      root.dataset.theme = theme === 'light' || theme === 'dark'
+        ? theme
+        : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+
+      const language = read('portfolio-language');
+      const wantsBulgarian = language ? language === 'bg' : navigator.language.toLowerCase().startsWith('bg');
+      if (wantsBulgarian) {
+        root.classList.add('i18n-pending');
+        setTimeout(() => root.classList.remove('i18n-pending'), 1500);
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261215">
+
+  <!-- Every module gets the same version so a deploy refreshes all of them, not just the entry file.
+       When you deploy changes, replace the date in every ?v= on this page (one find-and-replace). -->
+  <script type="importmap">
+    {
+      "imports": {
+        "./script.js": "./script.js?v=20261215",
+        "./scripts/background.js": "./scripts/background.js?v=20261215",
+        "./scripts/current-year.js": "./scripts/current-year.js?v=20261215",
+        "./scripts/i18n.js": "./scripts/i18n.js?v=20261215",
+        "./scripts/preferences.js": "./scripts/preferences.js?v=20261215",
+        "./scripts/site.js": "./scripts/site.js?v=20261215",
+        "./scripts/storage.js": "./scripts/storage.js?v=20261215",
+        "./scripts/timeline.js": "./scripts/timeline.js?v=20261215",
+        "./scripts/translations.js": "./scripts/translations.js?v=20261215"
+      }
+    }
+  </script>
+  <script type="module">import './script.js';</script>
 </head>
 
 <body>
-  <canvas id="background-canvas"></canvas>
-  <div class="site-controls" aria-label="Site preferences" data-i18n-aria-label="site_preferences_label">
+  <!-- Icon sprite: reference an icon with <svg class="icon"><use href="#icon-NAME" /></svg>.
+       Brand icons from Font Awesome Free 6.7.2, https://fontawesome.com/license/free -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM3 11h2a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2Zm16 0h2a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2ZM5.64 4.22l1.42 1.42a1 1 0 1 1-1.42 1.42L4.22 5.64a1 1 0 0 1 1.42-1.42Zm12.72 12.72 1.42 1.42a1 1 0 1 1-1.42 1.42l-1.42-1.42a1 1 0 0 1 1.42-1.42Zm1.42-11.3-1.42 1.42a1 1 0 0 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42ZM7.06 18.36l-1.42 1.42a1 1 0 1 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42Z" /></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 9 9 0 1 0 20.5 15.4Z" /></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" /></symbol>
+    <symbol id="icon-github" viewBox="0 0 448 512"><path d="M448 96c0-35.3-28.7-64-64-64H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96zM265.8 407.7c0-1.8 0-6 .1-11.6c.1-11.4 .1-28.8 .1-43.7c0-15.6-5.2-25.5-11.3-30.7c37-4.1 76-9.2 76-73.1c0-18.2-6.5-27.3-17.1-39c1.7-4.3 7.4-22-1.7-45c-13.9-4.3-45.7 17.9-45.7 17.9c-13.2-3.7-27.5-5.6-41.6-5.6s-28.4 1.9-41.6 5.6c0 0-31.8-22.2-45.7-17.9c-9.1 22.9-3.5 40.6-1.7 45c-10.6 11.7-15.6 20.8-15.6 39c0 63.6 37.3 69 74.3 73.1c-4.8 4.3-9.1 11.7-10.6 22.3c-9.5 4.3-33.8 11.7-48.3-13.9c-9.1-15.8-25.5-17.1-25.5-17.1c-16.2-.2-1.1 10.2-1.1 10.2c10.8 5 18.4 24.2 18.4 24.2c9.7 29.7 56.1 19.7 56.1 19.7c0 9 .1 21.7 .1 30.6c0 4.8 .1 8.6 .1 10c0 4.3-3 9.5-11.5 8C106 393.6 59.8 330.8 59.8 257.4c0-91.8 70.2-161.5 162-161.5s166.2 69.7 166.2 161.5c.1 73.4-44.7 136.3-110.7 158.3c-8.4 1.5-11.5-3.7-11.5-8zm-90.5-54.8c-.2-1.5 1.1-2.8 3-3.2c1.9-.2 3.7 .6 3.9 1.9c.3 1.3-1 2.6-3 3c-1.9 .4-3.7-.4-3.9-1.7zm-9.1 3.2c-2.2 .2-3.7-.9-3.7-2.4c0-1.3 1.5-2.4 3.5-2.4c1.9-.2 3.7 .9 3.7 2.4c0 1.3-1.5 2.4-3.5 2.4zm-14.3-2.2c-1.9-.4-3.2-1.9-2.8-3.2s2.4-1.9 4.1-1.5c2 .6 3.3 2.1 2.8 3.4c-.4 1.3-2.4 1.9-4.1 1.3zm-12.5-7.3c-1.5-1.3-1.9-3.2-.9-4.1c.9-1.1 2.8-.9 4.3 .6c1.3 1.3 1.8 3.3 .9 4.1c-.9 1.1-2.8 .9-4.3-.6zm-8.5-10c-1.1-1.5-1.1-3.2 0-3.9c1.1-.9 2.8-.2 3.7 1.3c1.1 1.5 1.1 3.3 0 4.1c-.9 .6-2.6 0-3.7-1.5zm-6.3-8.8c-1.1-1.3-1.3-2.8-.4-3.5c.9-.9 2.4-.4 3.5 .6c1.1 1.3 1.3 2.8 .4 3.5c-.9 .9-2.4 .4-3.5-.6zm-6-6.4c-1.3-.6-1.9-1.7-1.5-2.6c.4-.6 1.5-.9 2.8-.4c1.3 .7 1.9 1.8 1.5 2.6c-.4 .9-1.7 1.1-2.8 .4z" /></symbol>
+    <symbol id="icon-email" viewBox="0 0 448 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM218 271.7L64.2 172.4C66 156.4 79.5 144 96 144l256 0c16.5 0 30 12.4 31.8 28.4L230 271.7c-1.8 1.2-3.9 1.8-6 1.8s-4.2-.6-6-1.8zm29.4 26.9L384 210.4 384 336c0 17.7-14.3 32-32 32L96 368c-17.7 0-32-14.3-32-32l0-125.6 136.6 88.2c7 4.5 15.1 6.9 23.4 6.9s16.4-2.4 23.4-6.9z" /></symbol>
+    <symbol id="icon-productivity" viewBox="0 0 24 24"><path d="M4 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm10 0h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Zm10 0h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="icon-microsoft-365" viewBox="0 0 24 24"><path fill="#f35325" d="M2 2h9v9H2z"/><path fill="#81bc06" d="M13 2h9v9h-9z"/> <path fill="#05a6f0" d="M2 13h9v9H2z"/><path fill="#ffba08" d="M13 13h9v9h-9z"/></symbol>
+    <symbol id="icon-google-workspace" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5" fill="#4285f4"/><circle cx="16" cy="8" r="5" fill="#ea4335"/> <circle cx="8" cy="16" r="5" fill="#34a853"/><circle cx="16" cy="16" r="5" fill="#fbbc05"/> <circle cx="12" cy="12" r="4" fill="var(--card-background)"/></symbol>
+    <symbol id="icon-google-admin" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5.1-3.4 9.8-8 11-4.6-1.2-8-5.9-8-11V5l8-3Zm0 4.2L7 8v3c0 3.4 2 6.5 5 7.7 3-1.2 5-4.3 5-7.7V8l-5-1.8Zm0 2.8a2 2 0 0 1 1 3.7V16h-2v-3.3A2 2 0 0 1 12 9Z"/></symbol>
+    <symbol id="icon-windows" viewBox="0 0 24 24"><path fill="#00a4ef" d="M2 4.2 10.5 3v8H2V4.2Zm9.5-1.3L22 1.5V11H11.5V2.9ZM2 12h8.5v8L2 18.8V12Zm9.5 0H22v9.5l-10.5-1.4V12Z"/></symbol>
+    <symbol id="icon-linux" viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6.5" ry="8.5" fill="#161616" stroke="#8a8a8a" stroke-width=".8"/> <ellipse cx="12" cy="15" rx="4.4" ry="5.7" fill="#f4f4f4"/> <ellipse cx="9.7" cy="8.5" rx="1.8" ry="2.4" fill="#fff"/><ellipse cx="14.3" cy="8.5" rx="1.8" ry="2.4" fill="#fff"/> <circle cx="10.2" cy="8.8" r=".7" fill="#111"/><circle cx="13.8" cy="8.8" r=".7" fill="#111"/> <path d="m12 10 2.4 1.5L12 13l-2.4-1.5L12 10Z" fill="#f4b942"/> <ellipse cx="8" cy="21" rx="3.5" ry="1.4" fill="#f4b942"/><ellipse cx="16" cy="21" rx="3.5" ry="1.4" fill="#f4b942"/></symbol>
+    <symbol id="icon-macos" viewBox="0 0 24 24"><path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.5-1.3 0-1.8-.8-3.3-.8s-2 .8-3.2.8c-1.3.1-2.3-1.3-3.2-2.5-1.7-2.5-3-7-1.3-10.1.9-1.5 2.5-2.5 4.2-2.5 1.3 0 2.5.9 3.3.9.7 0 2.1-1.1 3.6-.9.6 0 2.4.3 3.5 1.9-.1.1-2.1 1.2-2.1 3.6 0 2.9 2.6 3.9 2.6 3.9s-.4 1.4-1.1 3.2ZM14.8 5.3c.7-.9 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4Z"/></symbol>
+    <symbol id="icon-hardware" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l1 2h3v2H6v-2h3l1-2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v9h14V6H5Z"/></symbol>
+    <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8.7 5.3 1.4 1.4L4.8 12l5.3 5.3-1.4 1.4L2 12l6.7-6.7Zm6.6 0L22 12l-6.7 6.7-1.4-1.4 5.3-5.3-5.3-5.3 1.4-1.4Z"/></symbol>
+    <symbol id="icon-wordpress" viewBox="0 0 512 512"><path d="M61.7 169.4l101.5 278C92.2 413 43.3 340.2 43.3 256c0-30.9 6.6-60.1 18.4-86.6zm337.9 75.9c0-26.3-9.4-44.5-17.5-58.7-10.8-17.5-20.9-32.4-20.9-49.9 0-19.6 14.8-37.8 35.7-37.8 .9 0 1.8 .1 2.8 .2-37.9-34.7-88.3-55.9-143.7-55.9-74.3 0-139.7 38.1-177.8 95.9 5 .2 9.7 .3 13.7 .3 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l77.5 230.4L249.8 247l-33.1-90.8c-11.5-.7-22.3-2-22.3-2-11.5-.7-10.1-18.2 1.3-17.5 0 0 35.1 2.7 56 2.7 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l76.9 228.7 21.2-70.9c9-29.4 16-50.5 16-68.7zm-139.9 29.3l-63.8 185.5c19.1 5.6 39.2 8.7 60.1 8.7 24.8 0 48.5-4.3 70.6-12.1-.6-.9-1.1-1.9-1.5-2.9l-65.4-179.2zm183-120.7c.9 6.8 1.4 14 1.4 21.9 0 21.6-4 45.8-16.2 76.2l-65 187.9C426.2 403 468.7 334.5 468.7 256c0-37-9.4-71.8-26-102.1zM504 256c0 136.8-111.3 248-248 248C119.2 504 8 392.7 8 256 8 119.2 119.2 8 256 8c136.7 0 248 111.2 248 248zm-11.4 0c0-130.5-106.2-236.6-236.6-236.6C125.5 19.4 19.4 125.5 19.4 256S125.6 492.6 256 492.6c130.5 0 236.6-106.1 236.6-236.6z" /></symbol>
+    <symbol id="icon-php" viewBox="0 0 640 512"><path d="M320 104.5c171.4 0 303.2 72.2 303.2 151.5S491.3 407.5 320 407.5c-171.4 0-303.2-72.2-303.2-151.5S148.7 104.5 320 104.5m0-16.8C143.3 87.7 0 163 0 256s143.3 168.3 320 168.3S640 349 640 256 496.7 87.7 320 87.7zM218.2 242.5c-7.9 40.5-35.8 36.3-70.1 36.3l13.7-70.6c38 0 63.8-4.1 56.4 34.3zM97.4 350.3h36.7l8.7-44.8c41.1 0 66.6 3 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7h-70.7L97.4 350.3zm185.7-213.6h36.5l-8.7 44.8c31.5 0 60.7-2.3 74.8 10.7 14.8 13.6 7.7 31-8.3 113.1h-37c15.4-79.4 18.3-86 12.7-92-5.4-5.8-17.7-4.6-47.4-4.6l-18.8 96.6h-36.5l32.7-168.6zM505 242.5c-8 41.1-36.7 36.3-70.1 36.3l13.7-70.6c38.2 0 63.8-4.1 56.4 34.3zM384.2 350.3H421l8.7-44.8c43.2 0 67.1 2.5 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7H417l-32.8 168.7z" /></symbol>
+    <symbol id="icon-javascript" viewBox="0 0 448 512"><path d="M0 32v448h448V32H0zm243.8 349.4c0 43.6-25.6 63.5-62.9 63.5-33.7 0-53.2-17.4-63.2-38.5l34.3-20.7c6.6 11.7 12.6 21.6 27.1 21.6 13.8 0 22.6-5.4 22.6-26.5V237.7h42.1v143.7zm99.6 63.5c-39.1 0-64.4-18.6-76.7-43l34.3-19.8c9 14.7 20.8 25.6 41.5 25.6 17.4 0 28.6-8.7 28.6-20.8 0-14.4-11.4-19.5-30.7-28l-10.5-4.5c-30.4-12.9-50.5-29.2-50.5-63.5 0-31.6 24.1-55.6 61.6-55.6 26.8 0 46 9.3 59.8 33.7L368 290c-7.2-12.9-15-18-27.1-18-12.3 0-20.1 7.8-20.1 18 0 12.6 7.8 17.7 25.9 25.6l10.5 4.5c35.8 15.3 55.9 31 55.9 66.2 0 37.8-29.8 58.6-69.7 58.6z" /></symbol>
+    <symbol id="icon-html-css" viewBox="0 0 384 512"><path d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM153 289l-31 31 31 31c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L71 337c-9.4-9.4-9.4-24.6 0-33.9l48-48c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9zM265 255l48 48c9.4 9.4 9.4 24.6 0 33.9l-48 48c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l31-31-31-31c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z" /></symbol>
+    <symbol id="icon-sass" viewBox="0 0 640 512"><path d="M301.8 378.9c-.3 .6-.6 1.1 0 0zm249.1-87a131.2 131.2 0 0 0 -58 13.5c-5.9-11.9-12-22.3-13-30.1-1.2-9.1-2.5-14.5-1.1-25.3s7.7-26.1 7.6-27.2-1.4-6.6-14.3-6.7-24 2.5-25.3 5.9a122.8 122.8 0 0 0 -5.3 19.1c-2.3 11.7-25.8 53.5-39.1 75.3-4.4-8.5-8.1-16-8.9-22-1.2-9.1-2.5-14.5-1.1-25.3s7.7-26.1 7.6-27.2-1.4-6.6-14.3-6.7-24 2.5-25.3 5.9-2.7 11.4-5.3 19.1-33.9 77.3-42.1 95.4c-4.2 9.2-7.8 16.6-10.4 21.6-.4 .8-.7 1.3-.9 1.7 .3-.5 .5-1 .5-.8-2.2 4.3-3.5 6.7-3.5 6.7v.1c-1.7 3.2-3.6 6.1-4.5 6.1-.6 0-1.9-8.4 .3-19.9 4.7-24.2 15.8-61.8 15.7-63.1-.1-.7 2.1-7.2-7.3-10.7-9.1-3.3-12.4 2.2-13.2 2.2s-1.4 2-1.4 2 10.1-42.4-19.4-42.4c-18.4 0-44 20.2-56.6 38.5-7.9 4.3-25 13.6-43 23.5-6.9 3.8-14 7.7-20.7 11.4-.5-.5-.9-1-1.4-1.5-35.8-38.2-101.9-65.2-99.1-116.5 1-18.7 7.5-67.8 127.1-127.4 98-48.8 176.4-35.4 189.8-5.6 19.4 42.5-41.9 121.6-143.7 133-38.8 4.3-59.2-10.7-64.3-16.3-5.3-5.9-6.1-6.2-8.1-5.1-3.3 1.8-1.2 7 0 10.1 3 7.9 15.5 21.9 36.8 28.9 18.7 6.1 64.2 9.5 119.2-11.8 61.8-23.8 109.9-90.1 95.8-145.6C386.5 18.3 293-.2 204.6 31.2c-52.7 18.7-109.7 48.1-150.7 86.4-48.7 45.6-56.5 85.3-53.3 101.9 11.4 58.9 92.6 97.3 125.1 125.7-1.6 .9-3.1 1.7-4.5 2.5-16.3 8.1-78.2 40.5-93.7 74.7-17.5 38.8 2.9 66.6 16.3 70.4 41.8 11.6 84.6-9.3 107.6-43.6s20.2-79.1 9.6-99.5c-.1-.3-.3-.5-.4-.8 4.2-2.5 8.5-5 12.8-7.5 8.3-4.9 16.4-9.4 23.5-13.3-4 10.8-6.9 23.8-8.4 42.6-1.8 22 7.3 50.5 19.1 61.7 5.2 4.9 11.5 5 15.4 5 13.8 0 20-11.4 26.9-25 8.5-16.6 16-35.9 16-35.9s-9.4 52.2 16.3 52.2c9.4 0 18.8-12.1 23-18.3v.1s.2-.4 .7-1.2c1-1.5 1.5-2.4 1.5-2.4v-.3c3.8-6.5 12.1-21.4 24.6-46 16.2-31.8 31.7-71.5 31.7-71.5a201.2 201.2 0 0 0 6.2 25.8c2.8 9.5 8.7 19.9 13.4 30-3.8 5.2-6.1 8.2-6.1 8.2a.3 .3 0 0 0 .1 .2c-3 4-6.4 8.3-9.9 12.5-12.8 15.2-28 32.6-30 37.6-2.4 5.9-1.8 10.3 2.8 13.7 3.4 2.6 9.4 3 15.7 2.5 11.5-.8 19.6-3.6 23.5-5.4a82.2 82.2 0 0 0 20.2-10.6c12.5-9.2 20.1-22.4 19.4-39.8-.4-9.6-3.5-19.2-7.3-28.2 1.1-1.6 2.3-3.3 3.4-5C434.8 301.7 450.1 270 450.1 270a201.2 201.2 0 0 0 6.2 25.8c2.4 8.1 7.1 17 11.4 25.7-18.6 15.1-30.1 32.6-34.1 44.1-7.4 21.3-1.6 30.9 9.3 33.1 4.9 1 11.9-1.3 17.1-3.5a79.5 79.5 0 0 0 21.6-11.1c12.5-9.2 24.6-22.1 23.8-39.6-.3-7.9-2.5-15.8-5.4-23.4 15.7-6.6 36.1-10.2 62.1-7.2 55.7 6.5 66.6 41.3 64.5 55.8s-13.8 22.6-17.7 25-5.1 3.3-4.8 5.1c.5 2.6 2.3 2.5 5.6 1.9 4.6-.8 29.2-11.8 30.3-38.7 1.6-34-31.1-71.4-89-71.1zm-429.2 144.7c-18.4 20.1-44.2 27.7-55.3 21.3C54.6 451 59.3 421.4 82 400c13.8-13 31.6-25 43.4-32.4 2.7-1.6 6.6-4 11.4-6.9 .8-.5 1.2-.7 1.2-.7 .9-.6 1.9-1.1 2.9-1.7 8.3 30.4 .3 57.2-19.1 78.3zm134.4-91.4c-6.4 15.7-19.9 55.7-28.1 53.6-7-1.8-11.3-32.3-1.4-62.3 5-15.1 15.6-33.1 21.9-40.1 10.1-11.3 21.2-14.9 23.8-10.4 3.5 5.9-12.2 49.4-16.2 59.2zm111 53c-2.7 1.4-5.2 2.3-6.4 1.6-.9-.5 1.1-2.4 1.1-2.4s13.9-14.9 19.4-21.7c3.2-4 6.9-8.7 10.9-13.9 0 .5 .1 1 .1 1.6-.1 17.9-17.3 30-25.1 34.8zm85.6-19.5c-2-1.4-1.7-6.1 5-20.7 2.6-5.7 8.6-15.3 19-24.5a36.2 36.2 0 0 1 1.9 10.8c-.1 22.5-16.2 30.9-25.9 34.4z" /></symbol>
+    <symbol id="icon-mysql" viewBox="0 0 448 512"><path d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z" /></symbol>
+    <symbol id="icon-media" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 4v10h16V8H4Zm4-2H5l2 2h3L8 6Zm6 0h-3l2 2h3l-2-2Zm6 0h-3l2 2h1V6Zm-10 5 6 3-6 3v-6Z"/></symbol>
+    <symbol id="icon-davinci-resolve" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#20242a"/> <path d="M24 8c8 0 14 5 16 12l-12 2-8-8 4-6Z" fill="#ffd54f"/> <path d="M40 20c3 8-1 16-8 20l-7-10 4-11 11 1Z" fill="#ef5350"/> <path d="M32 40c-8 5-18 1-22-6l9-8 12 3 1 11Z" fill="#42a5f5"/> <circle cx="24" cy="24" r="7" fill="#f5f7fa"/></symbol>
+    <symbol id="icon-audacity" viewBox="0 0 48 48"><path d="M8 26v-4a16 16 0 0 1 32 0v4" fill="none" stroke="#2f80ed" stroke-width="6" stroke-linecap="round"/> <rect x="5" y="23" width="9" height="15" rx="4" fill="#2f80ed"/><rect x="34" y="23" width="9" height="15" rx="4" fill="#2f80ed"/> <path d="M14 30h3l2-8 3 15 3-20 3 18 3-10 2 5h2" fill="none" stroke="#ffd43b" stroke-width="2.5" stroke-linejoin="round"/> <path d="M16 39c5 3 11 3 16 0" fill="none" stroke="#ef5350" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="icon-youtube-studio" viewBox="0 0 48 48"><path d="M43 14.5a5.5 5.5 0 0 0-3.9-3.9C35.7 9.7 24 9.7 24 9.7s-11.7 0-15.1.9A5.5 5.5 0 0 0 5 14.5C4.1 18 4.1 24 4.1 24s0 6 .9 9.5a5.5 5.5 0 0 0 3.9 3.9c3.4.9 15.1.9 15.1.9s11.7 0 15.1-.9a5.5 5.5 0 0 0 3.9-3.9c.9-3.5.9-9.5.9-9.5s0-6-.9-9.5Z" fill="#ff0033"/> <path d="m20 30.5 10-6.5-10-6.5v13Z" fill="#fff"/></symbol>
+    <symbol id="icon-youtube" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></symbol>
+  </svg>
+  <canvas id="background-canvas" aria-hidden="true"></canvas>
+  <div class="site-controls" role="group" aria-label="Site preferences" data-i18n-aria-label="site_preferences_label">
     <button class="control-button" id="language-toggle" type="button" aria-label="Switch to Bulgarian"
       data-i18n-aria-label="language_toggle_label">
       <span class="control-label">BG</span>
     </button>
-    <button class="control-button" id="theme-toggle" type="button" aria-label="Switch to light theme"
-      data-dark-label="Switch to dark theme">
-      <svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM3 11h2a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2Zm16 0h2a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2ZM5.64 4.22l1.42 1.42a1 1 0 1 1-1.42 1.42L4.22 5.64a1 1 0 0 1 1.42-1.42Zm12.72 12.72 1.42 1.42a1 1 0 1 1-1.42 1.42l-1.42-1.42a1 1 0 0 1 1.42-1.42Zm1.42-11.3-1.42 1.42a1 1 0 0 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42ZM7.06 18.36l-1.42 1.42a1 1 0 1 1-1.42-1.42l1.42-1.42a1 1 0 0 1 1.42 1.42Z" />
-      </svg>
-      <svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
-        <path d="M20.5 15.4A8.5 8.5 0 0 1 8.6 3.5 9 9 0 1 0 20.5 15.4Z" />
-      </svg>
+    <button class="control-button" id="theme-toggle" type="button" aria-label="Switch to light theme">
+      <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#icon-sun" /></svg>
+      <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon" /></svg>
     </button>
   </div>
   <div class="content-wrapper">
     <header>
-      <div class="greeting-status">
-          <span class="status-content">
-            <span class="status-dot"></span> <span data-i18n="status">Online</span>
-          </span>
-        </div>
+      <p class="greeting-status">
+        <span class="status-content">
+          <span class="status-dot" aria-hidden="true"></span> <span data-i18n="status">Online</span>
+        </span>
+      </p>
 
-        <h1 class="main-heading">
-          <span data-i18n="hero_greeting">Hey, I'm Robert.</span><br>
-          <span class="hero-highlight" data-i18n="hero_tagline">I speak technology, but I think about people.</span>
-        </h1>
-        <!-- Font Awesome Free 6.7.2 icons, https://fontawesome.com/license/free -->
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/robert-stoyanov-757424209/" target="_blank" rel="noopener noreferrer"
-            class="social-button" aria-label="LinkedIn profile" data-i18n-aria-label="linkedin_label">
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-              viewBox="0 0 448 512">
-              <path
-                d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z" />
-            </svg> </a>
-          <a href="https://github.com/RobertStoyanov0210" target="_blank" rel="noopener noreferrer"
-            class="social-button" aria-label="GitHub profile" data-i18n-aria-label="github_label">
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-              viewBox="0 0 448 512">
-              <path id="github-icon-path"
-                d="M448 96c0-35.3-28.7-64-64-64H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96zM265.8 407.7c0-1.8 0-6 .1-11.6c.1-11.4 .1-28.8 .1-43.7c0-15.6-5.2-25.5-11.3-30.7c37-4.1 76-9.2 76-73.1c0-18.2-6.5-27.3-17.1-39c1.7-4.3 7.4-22-1.7-45c-13.9-4.3-45.7 17.9-45.7 17.9c-13.2-3.7-27.5-5.6-41.6-5.6s-28.4 1.9-41.6 5.6c0 0-31.8-22.2-45.7-17.9c-9.1 22.9-3.5 40.6-1.7 45c-10.6 11.7-15.6 20.8-15.6 39c0 63.6 37.3 69 74.3 73.1c-4.8 4.3-9.1 11.7-10.6 22.3c-9.5 4.3-33.8 11.7-48.3-13.9c-9.1-15.8-25.5-17.1-25.5-17.1c-16.2-.2-1.1 10.2-1.1 10.2c10.8 5 18.4 24.2 18.4 24.2c9.7 29.7 56.1 19.7 56.1 19.7c0 9 .1 21.7 .1 30.6c0 4.8 .1 8.6 .1 10c0 4.3-3 9.5-11.5 8C106 393.6 59.8 330.8 59.8 257.4c0-91.8 70.2-161.5 162-161.5s166.2 69.7 166.2 161.5c.1 73.4-44.7 136.3-110.7 158.3c-8.4 1.5-11.5-3.7-11.5-8zm-90.5-54.8c-.2-1.5 1.1-2.8 3-3.2c1.9-.2 3.7 .6 3.9 1.9c.3 1.3-1 2.6-3 3c-1.9 .4-3.7-.4-3.9-1.7zm-9.1 3.2c-2.2 .2-3.7-.9-3.7-2.4c0-1.3 1.5-2.4 3.5-2.4c1.9-.2 3.7 .9 3.7 2.4c0 1.3-1.5 2.4-3.5 2.4zm-14.3-2.2c-1.9-.4-3.2-1.9-2.8-3.2s2.4-1.9 4.1-1.5c2 .6 3.3 2.1 2.8 3.4c-.4 1.3-2.4 1.9-4.1 1.3zm-12.5-7.3c-1.5-1.3-1.9-3.2-.9-4.1c.9-1.1 2.8-.9 4.3 .6c1.3 1.3 1.8 3.3 .9 4.1c-.9 1.1-2.8 .9-4.3-.6zm-8.5-10c-1.1-1.5-1.1-3.2 0-3.9c1.1-.9 2.8-.2 3.7 1.3c1.1 1.5 1.1 3.3 0 4.1c-.9 .6-2.6 0-3.7-1.5zm-6.3-8.8c-1.1-1.3-1.3-2.8-.4-3.5c.9-.9 2.4-.4 3.5 .6c1.1 1.3 1.3 2.8 .4 3.5c-.9 .9-2.4 .4-3.5-.6zm-6-6.4c-1.3-.6-1.9-1.7-1.5-2.6c.4-.6 1.5-.9 2.8-.4c1.3 .7 1.9 1.8 1.5 2.6c-.4 .9-1.7 1.1-2.8 .4z" />
-            </svg> </a>
-          <a href="mailto:rstoianov0210@gmail.com" class="social-button" aria-label="Send Robert an email"
-            data-i18n-aria-label="email_label">
-            <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
-              viewBox="0 0 448 512">
-              <path
-                d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM218 271.7L64.2 172.4C66 156.4 79.5 144 96 144l256 0c16.5 0 30 12.4 31.8 28.4L230 271.7c-1.8 1.2-3.9 1.8-6 1.8s-4.2-.6-6-1.8zm29.4 26.9L384 210.4 384 336c0 17.7-14.3 32-32 32L96 368c-17.7 0-32-14.3-32-32l0-125.6 136.6 88.2c7 4.5 15.1 6.9 23.4 6.9s16.4-2.4 23.4-6.9z" />
-            </svg> </a>
-        </div>
-        <p class="intro-paragraph" data-i18n="intro">
-          I enjoy connecting people with tools and systems that make their everyday work simpler,
-          clearer and more effective.
-        </p>
+      <h1 class="main-heading">
+        <span data-i18n="hero_greeting">Hey, I'm Robert.</span><br>
+        <span class="hero-highlight" data-i18n="hero_tagline">I speak technology, but I think about people.</span>
+      </h1>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/robert-stoyanov-757424209/" target="_blank" rel="noopener noreferrer"
+          class="social-button" aria-label="LinkedIn profile" data-i18n-aria-label="linkedin_label">
+          <svg class="icon" aria-hidden="true"><use href="#icon-linkedin" /></svg>
+        </a>
+        <a href="https://github.com/RobertStoyanov0210" target="_blank" rel="noopener noreferrer"
+          class="social-button" aria-label="GitHub profile" data-i18n-aria-label="github_label">
+          <svg class="icon" aria-hidden="true"><use href="#icon-github" /></svg>
+        </a>
+        <a href="mailto:rstoianov0210@gmail.com" class="social-button" aria-label="Send Robert an email"
+          data-i18n-aria-label="email_label">
+          <svg class="icon" aria-hidden="true"><use href="#icon-email" /></svg>
+        </a>
+      </div>
+      <p class="intro-paragraph" data-i18n="intro">
+        I enjoy connecting people with tools and systems that make their everyday work simpler,
+        clearer and more effective.
+      </p>
     </header>
 
     <main>
       <section class="section">
         <h2 data-i18n="experience">Experience</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-date">10/2024 - 07/2026</div>
+        <ol class="timeline" role="list">
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2024-10">10/2024</time> – <time datetime="2026-07">07/2026</time></p>
             <div class="timeline-content">
               <h3 data-i18n="hr_title">HR Technology Specialist @ OJB Shalom</h3>
               <ul>
@@ -91,9 +181,9 @@
                   simpler ways to handle them.</li>
               </ul>
             </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">02/2024 - 10/2024</div>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2024-02">02/2024</time> – <time datetime="2024-10">10/2024</time></p>
             <div class="timeline-content">
               <h3 data-i18n="office_title">Office Assistant @ OJB Shalom</h3>
               <ul>
@@ -101,15 +191,15 @@
                 <li data-i18n="office_2">I kept track of supplies, scheduled rooms, and helped coordinate staff for different projects.</li>
               </ul>
             </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">09/2023</div>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2023-09">09/2023</time></p>
             <div class="timeline-content">
               <h3 data-i18n="education_title">Bachelor in Computer Science @ New Bulgarian University</h3>
             </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">09/2021 - 03/2023</div>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2021-09">09/2021</time> – <time datetime="2023-03">03/2023</time></p>
             <div class="timeline-content">
               <h3 data-i18n="web_title">Web Developer @ Hlebarov.com</h3>
               <ul>
@@ -118,15 +208,15 @@
                 <li data-i18n="web_3">I worked directly with clients to understand their vision and make decisions together.</li>
               </ul>
             </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">2016-09-01</div>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2016-09">09/2016</time></p>
             <div class="timeline-content">
               <h3 data-i18n="leadership_title">Leadership Program via Adraha College</h3>
               <p data-i18n="leadership_text">This two-year program helped me grow personally and learn to lead. I planned and ran creative activities for a Jewish summer camp, with a strong focus on teamwork and thinking outside the box.</p>
             </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </section>
 
       <section class="section">
@@ -134,150 +224,98 @@
         <div class="skills-groups">
           <div>
             <div class="skills-group-header">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm10 0h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 13h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Zm10 0h6a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Z"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#icon-productivity" /></svg>
               <h3 data-i18n="skills_general">Productivity &amp; IT</h3>
             </div>
-            <div class="tech-grid tech-grid--general">
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path fill="#f35325" d="M2 2h9v9H2z"/><path fill="#81bc06" d="M13 2h9v9h-9z"/>
-                  <path fill="#05a6f0" d="M2 13h9v9H2z"/><path fill="#ffba08" d="M13 13h9v9h-9z"/>
-                </svg>
+            <ul class="tech-grid tech-grid--general" role="list">
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-microsoft-365" /></svg>
                 <span>Microsoft 365</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <circle cx="8" cy="8" r="5" fill="#4285f4"/><circle cx="16" cy="8" r="5" fill="#ea4335"/>
-                  <circle cx="8" cy="16" r="5" fill="#34a853"/><circle cx="16" cy="16" r="5" fill="#fbbc05"/>
-                  <circle cx="12" cy="12" r="4" fill="var(--card-background)"/>
-                </svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-google-workspace" /></svg>
                 <span>Google Workspace</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5.1-3.4 9.8-8 11-4.6-1.2-8-5.9-8-11V5l8-3Zm0 4.2L7 8v3c0 3.4 2 6.5 5 7.7 3-1.2 5-4.3 5-7.7V8l-5-1.8Zm0 2.8a2 2 0 0 1 1 3.7V16h-2v-3.3A2 2 0 0 1 12 9Z"/></svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-google-admin" /></svg>
                 <span>Google Admin</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path fill="#00a4ef" d="M2 4.2 10.5 3v8H2V4.2Zm9.5-1.3L22 1.5V11H11.5V2.9ZM2 12h8.5v8L2 18.8V12Zm9.5 0H22v9.5l-10.5-1.4V12Z"/>
-                </svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-windows" /></svg>
                 <span>Windows</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <ellipse cx="12" cy="13" rx="6.5" ry="8.5" fill="#161616" stroke="#8a8a8a" stroke-width=".8"/>
-                  <ellipse cx="12" cy="15" rx="4.4" ry="5.7" fill="#f4f4f4"/>
-                  <ellipse cx="9.7" cy="8.5" rx="1.8" ry="2.4" fill="#fff"/><ellipse cx="14.3" cy="8.5" rx="1.8" ry="2.4" fill="#fff"/>
-                  <circle cx="10.2" cy="8.8" r=".7" fill="#111"/><circle cx="13.8" cy="8.8" r=".7" fill="#111"/>
-                  <path d="m12 10 2.4 1.5L12 13l-2.4-1.5L12 10Z" fill="#f4b942"/>
-                  <ellipse cx="8" cy="21" rx="3.5" ry="1.4" fill="#f4b942"/><ellipse cx="16" cy="21" rx="3.5" ry="1.4" fill="#f4b942"/>
-                </svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-linux" /></svg>
                 <span>Linux</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M18.7 19.5c-.8 1.2-1.7 2.4-3 2.5-1.3 0-1.8-.8-3.3-.8s-2 .8-3.2.8c-1.3.1-2.3-1.3-3.2-2.5-1.7-2.5-3-7-1.3-10.1.9-1.5 2.5-2.5 4.2-2.5 1.3 0 2.5.9 3.3.9.7 0 2.1-1.1 3.6-.9.6 0 2.4.3 3.5 1.9-.1.1-2.1 1.2-2.1 3.6 0 2.9 2.6 3.9 2.6 3.9s-.4 1.4-1.1 3.2ZM14.8 5.3c.7-.9 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4Z"/>
-                </svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-macos" /></svg>
                 <span>macOS</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l1 2h3v2H6v-2h3l1-2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v9h14V6H5Z"/></svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-hardware" /></svg>
                 <span data-i18n="basic_hardware">Basic Hardware Knowledge</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
 
           <div>
             <div class="skills-group-header">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8.7 5.3 1.4 1.4L4.8 12l5.3 5.3-1.4 1.4L2 12l6.7-6.7Zm6.6 0L22 12l-6.7 6.7-1.4-1.4 5.3-5.3-5.3-5.3 1.4-1.4Z"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#icon-code" /></svg>
               <h3><span data-i18n="skills_development_title">Web Development</span>
                 <small data-i18n="skills_development_note">(used in 10+ projects)</small></h3>
             </div>
-            <div class="tech-grid">
-          <div class="tech-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"
-              width="30px">
-              <path
-                d="M61.7 169.4l101.5 278C92.2 413 43.3 340.2 43.3 256c0-30.9 6.6-60.1 18.4-86.6zm337.9 75.9c0-26.3-9.4-44.5-17.5-58.7-10.8-17.5-20.9-32.4-20.9-49.9 0-19.6 14.8-37.8 35.7-37.8 .9 0 1.8 .1 2.8 .2-37.9-34.7-88.3-55.9-143.7-55.9-74.3 0-139.7 38.1-177.8 95.9 5 .2 9.7 .3 13.7 .3 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l77.5 230.4L249.8 247l-33.1-90.8c-11.5-.7-22.3-2-22.3-2-11.5-.7-10.1-18.2 1.3-17.5 0 0 35.1 2.7 56 2.7 22.2 0 56.7-2.7 56.7-2.7 11.5-.7 12.8 16.2 1.4 17.5 0 0-11.5 1.3-24.3 2l76.9 228.7 21.2-70.9c9-29.4 16-50.5 16-68.7zm-139.9 29.3l-63.8 185.5c19.1 5.6 39.2 8.7 60.1 8.7 24.8 0 48.5-4.3 70.6-12.1-.6-.9-1.1-1.9-1.5-2.9l-65.4-179.2zm183-120.7c.9 6.8 1.4 14 1.4 21.9 0 21.6-4 45.8-16.2 76.2l-65 187.9C426.2 403 468.7 334.5 468.7 256c0-37-9.4-71.8-26-102.1zM504 256c0 136.8-111.3 248-248 248C119.2 504 8 392.7 8 256 8 119.2 119.2 8 256 8c136.7 0 248 111.2 248 248zm-11.4 0c0-130.5-106.2-236.6-236.6-236.6C125.5 19.4 19.4 125.5 19.4 256S125.6 492.6 256 492.6c130.5 0 236.6-106.1 236.6-236.6z" />
-            </svg> <span>WordPress</span>
-          </div>
-          <div class="tech-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"
-              width="20">
-              <path
-                d="M320 104.5c171.4 0 303.2 72.2 303.2 151.5S491.3 407.5 320 407.5c-171.4 0-303.2-72.2-303.2-151.5S148.7 104.5 320 104.5m0-16.8C143.3 87.7 0 163 0 256s143.3 168.3 320 168.3S640 349 640 256 496.7 87.7 320 87.7zM218.2 242.5c-7.9 40.5-35.8 36.3-70.1 36.3l13.7-70.6c38 0 63.8-4.1 56.4 34.3zM97.4 350.3h36.7l8.7-44.8c41.1 0 66.6 3 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7h-70.7L97.4 350.3zm185.7-213.6h36.5l-8.7 44.8c31.5 0 60.7-2.3 74.8 10.7 14.8 13.6 7.7 31-8.3 113.1h-37c15.4-79.4 18.3-86 12.7-92-5.4-5.8-17.7-4.6-47.4-4.6l-18.8 96.6h-36.5l32.7-168.6zM505 242.5c-8 41.1-36.7 36.3-70.1 36.3l13.7-70.6c38.2 0 63.8-4.1 56.4 34.3zM384.2 350.3H421l8.7-44.8c43.2 0 67.1 2.5 90.2-19.1 26.1-24 32.9-66.7 14.3-88.1-9.7-11.2-25.3-16.7-46.5-16.7H417l-32.8 168.7z" />
-            </svg> <span>PHP</span>
-          </div>
-          <div class="tech-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"
-              width="20">
-              <path
-                d="M0 32v448h448V32H0zm243.8 349.4c0 43.6-25.6 63.5-62.9 63.5-33.7 0-53.2-17.4-63.2-38.5l34.3-20.7c6.6 11.7 12.6 21.6 27.1 21.6 13.8 0 22.6-5.4 22.6-26.5V237.7h42.1v143.7zm99.6 63.5c-39.1 0-64.4-18.6-76.7-43l34.3-19.8c9 14.7 20.8 25.6 41.5 25.6 17.4 0 28.6-8.7 28.6-20.8 0-14.4-11.4-19.5-30.7-28l-10.5-4.5c-30.4-12.9-50.5-29.2-50.5-63.5 0-31.6 24.1-55.6 61.6-55.6 26.8 0 46 9.3 59.8 33.7L368 290c-7.2-12.9-15-18-27.1-18-12.3 0-20.1 7.8-20.1 18 0 12.6 7.8 17.7 25.9 25.6l10.5 4.5c35.8 15.3 55.9 31 55.9 66.2 0 37.8-29.8 58.6-69.7 58.6z" />
-            </svg> <span>JavaScript</span>
-          </div>
-          <div class="tech-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"
-              width="20">
-              <path
-                d="M64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-288-128 0c-17.7 0-32-14.3-32-32L224 0 64 0zM256 0l0 128 128 0L256 0zM153 289l-31 31 31 31c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L71 337c-9.4-9.4-9.4-24.6 0-33.9l48-48c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9zM265 255l48 48c9.4 9.4 9.4 24.6 0 33.9l-48 48c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l31-31-31-31c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0z" />
-            </svg> <span>HTML & CSS</span>
-          </div>
-          <div class="tech-item">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"
-              width="20">
-              <path
-                d="M301.8 378.9c-.3 .6-.6 1.1 0 0zm249.1-87a131.2 131.2 0 0 0 -58 13.5c-5.9-11.9-12-22.3-13-30.1-1.2-9.1-2.5-14.5-1.1-25.3s7.7-26.1 7.6-27.2-1.4-6.6-14.3-6.7-24 2.5-25.3 5.9a122.8 122.8 0 0 0 -5.3 19.1c-2.3 11.7-25.8 53.5-39.1 75.3-4.4-8.5-8.1-16-8.9-22-1.2-9.1-2.5-14.5-1.1-25.3s7.7-26.1 7.6-27.2-1.4-6.6-14.3-6.7-24 2.5-25.3 5.9-2.7 11.4-5.3 19.1-33.9 77.3-42.1 95.4c-4.2 9.2-7.8 16.6-10.4 21.6-.4 .8-.7 1.3-.9 1.7 .3-.5 .5-1 .5-.8-2.2 4.3-3.5 6.7-3.5 6.7v.1c-1.7 3.2-3.6 6.1-4.5 6.1-.6 0-1.9-8.4 .3-19.9 4.7-24.2 15.8-61.8 15.7-63.1-.1-.7 2.1-7.2-7.3-10.7-9.1-3.3-12.4 2.2-13.2 2.2s-1.4 2-1.4 2 10.1-42.4-19.4-42.4c-18.4 0-44 20.2-56.6 38.5-7.9 4.3-25 13.6-43 23.5-6.9 3.8-14 7.7-20.7 11.4-.5-.5-.9-1-1.4-1.5-35.8-38.2-101.9-65.2-99.1-116.5 1-18.7 7.5-67.8 127.1-127.4 98-48.8 176.4-35.4 189.8-5.6 19.4 42.5-41.9 121.6-143.7 133-38.8 4.3-59.2-10.7-64.3-16.3-5.3-5.9-6.1-6.2-8.1-5.1-3.3 1.8-1.2 7 0 10.1 3 7.9 15.5 21.9 36.8 28.9 18.7 6.1 64.2 9.5 119.2-11.8 61.8-23.8 109.9-90.1 95.8-145.6C386.5 18.3 293-.2 204.6 31.2c-52.7 18.7-109.7 48.1-150.7 86.4-48.7 45.6-56.5 85.3-53.3 101.9 11.4 58.9 92.6 97.3 125.1 125.7-1.6 .9-3.1 1.7-4.5 2.5-16.3 8.1-78.2 40.5-93.7 74.7-17.5 38.8 2.9 66.6 16.3 70.4 41.8 11.6 84.6-9.3 107.6-43.6s20.2-79.1 9.6-99.5c-.1-.3-.3-.5-.4-.8 4.2-2.5 8.5-5 12.8-7.5 8.3-4.9 16.4-9.4 23.5-13.3-4 10.8-6.9 23.8-8.4 42.6-1.8 22 7.3 50.5 19.1 61.7 5.2 4.9 11.5 5 15.4 5 13.8 0 20-11.4 26.9-25 8.5-16.6 16-35.9 16-35.9s-9.4 52.2 16.3 52.2c9.4 0 18.8-12.1 23-18.3v.1s.2-.4 .7-1.2c1-1.5 1.5-2.4 1.5-2.4v-.3c3.8-6.5 12.1-21.4 24.6-46 16.2-31.8 31.7-71.5 31.7-71.5a201.2 201.2 0 0 0 6.2 25.8c2.8 9.5 8.7 19.9 13.4 30-3.8 5.2-6.1 8.2-6.1 8.2a.3 .3 0 0 0 .1 .2c-3 4-6.4 8.3-9.9 12.5-12.8 15.2-28 32.6-30 37.6-2.4 5.9-1.8 10.3 2.8 13.7 3.4 2.6 9.4 3 15.7 2.5 11.5-.8 19.6-3.6 23.5-5.4a82.2 82.2 0 0 0 20.2-10.6c12.5-9.2 20.1-22.4 19.4-39.8-.4-9.6-3.5-19.2-7.3-28.2 1.1-1.6 2.3-3.3 3.4-5C434.8 301.7 450.1 270 450.1 270a201.2 201.2 0 0 0 6.2 25.8c2.4 8.1 7.1 17 11.4 25.7-18.6 15.1-30.1 32.6-34.1 44.1-7.4 21.3-1.6 30.9 9.3 33.1 4.9 1 11.9-1.3 17.1-3.5a79.5 79.5 0 0 0 21.6-11.1c12.5-9.2 24.6-22.1 23.8-39.6-.3-7.9-2.5-15.8-5.4-23.4 15.7-6.6 36.1-10.2 62.1-7.2 55.7 6.5 66.6 41.3 64.5 55.8s-13.8 22.6-17.7 25-5.1 3.3-4.8 5.1c.5 2.6 2.3 2.5 5.6 1.9 4.6-.8 29.2-11.8 30.3-38.7 1.6-34-31.1-71.4-89-71.1zm-429.2 144.7c-18.4 20.1-44.2 27.7-55.3 21.3C54.6 451 59.3 421.4 82 400c13.8-13 31.6-25 43.4-32.4 2.7-1.6 6.6-4 11.4-6.9 .8-.5 1.2-.7 1.2-.7 .9-.6 1.9-1.1 2.9-1.7 8.3 30.4 .3 57.2-19.1 78.3zm134.4-91.4c-6.4 15.7-19.9 55.7-28.1 53.6-7-1.8-11.3-32.3-1.4-62.3 5-15.1 15.6-33.1 21.9-40.1 10.1-11.3 21.2-14.9 23.8-10.4 3.5 5.9-12.2 49.4-16.2 59.2zm111 53c-2.7 1.4-5.2 2.3-6.4 1.6-.9-.5 1.1-2.4 1.1-2.4s13.9-14.9 19.4-21.7c3.2-4 6.9-8.7 10.9-13.9 0 .5 .1 1 .1 1.6-.1 17.9-17.3 30-25.1 34.8zm85.6-19.5c-2-1.4-1.7-6.1 5-20.7 2.6-5.7 8.6-15.3 19-24.5a36.2 36.2 0 0 1 1.9 10.8c-.1 22.5-16.2 30.9-25.9 34.4z" />
-            </svg> <span>SASS</span>
-          </div>
-          <div class="tech-item">
-            <svg xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 448 512">
-              <path
-                d="M448 80l0 48c0 44.2-100.3 80-224 80S0 172.2 0 128L0 80C0 35.8 100.3 0 224 0S448 35.8 448 80zM393.2 214.7c20.8-7.4 39.9-16.9 54.8-28.6L448 288c0 44.2-100.3 80-224 80S0 332.2 0 288L0 186.1c14.9 11.8 34 21.2 54.8 28.6C99.7 230.7 159.5 240 224 240s124.3-9.3 169.2-25.3zM0 346.1c14.9 11.8 34 21.2 54.8 28.6C99.7 390.7 159.5 400 224 400s124.3-9.3 169.2-25.3c20.8-7.4 39.9-16.9 54.8-28.6l0 85.9c0 44.2-100.3 80-224 80S0 476.2 0 432l0-85.9z" />
-            </svg> <span>MySQL</span>
-          </div>
-          <div class="tech-item">
-            <svg xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 448 512">
-              <use href="#github-icon-path" />
-            </svg> <span>GitHub</span>
-          </div>
-            </div>
+            <ul class="tech-grid" role="list">
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-wordpress" /></svg>
+                <span>WordPress</span>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-php" /></svg>
+                <span>PHP</span>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-javascript" /></svg>
+                <span>JavaScript</span>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-html-css" /></svg>
+                <span>HTML &amp; CSS</span>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-sass" /></svg>
+                <span>SASS</span>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-mysql" /></svg>
+                <span>MySQL</span>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-github" /></svg>
+                <span>GitHub</span>
+              </li>
+            </ul>
           </div>
 
           <div>
             <div class="skills-group-header">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 4v10h16V8H4Zm4-2H5l2 2h3L8 6Zm6 0h-3l2 2h3l-2-2Zm6 0h-3l2 2h1V6Zm-10 5 6 3-6 3v-6Z"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#icon-media" /></svg>
               <h3 data-i18n="skills_media">Video &amp; Audio</h3>
             </div>
-            <div class="tech-grid">
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 48 48">
-                  <circle cx="24" cy="24" r="21" fill="#20242a"/>
-                  <path d="M24 8c8 0 14 5 16 12l-12 2-8-8 4-6Z" fill="#ffd54f"/>
-                  <path d="M40 20c3 8-1 16-8 20l-7-10 4-11 11 1Z" fill="#ef5350"/>
-                  <path d="M32 40c-8 5-18 1-22-6l9-8 12 3 1 11Z" fill="#42a5f5"/>
-                  <circle cx="24" cy="24" r="7" fill="#f5f7fa"/>
-                </svg>
+            <ul class="tech-grid" role="list">
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-davinci-resolve" /></svg>
                 <span>DaVinci Resolve</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 48 48">
-                  <path d="M8 26v-4a16 16 0 0 1 32 0v4" fill="none" stroke="#2f80ed" stroke-width="6" stroke-linecap="round"/>
-                  <rect x="5" y="23" width="9" height="15" rx="4" fill="#2f80ed"/><rect x="34" y="23" width="9" height="15" rx="4" fill="#2f80ed"/>
-                  <path d="M14 30h3l2-8 3 15 3-20 3 18 3-10 2 5h2" fill="none" stroke="#ffd43b" stroke-width="2.5" stroke-linejoin="round"/>
-                  <path d="M16 39c5 3 11 3 16 0" fill="none" stroke="#ef5350" stroke-width="3" stroke-linecap="round"/>
-                </svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-audacity" /></svg>
                 <span>Audacity</span>
-              </div>
-              <div class="tech-item">
-                <svg aria-hidden="true" viewBox="0 0 48 48">
-                  <path d="M43 14.5a5.5 5.5 0 0 0-3.9-3.9C35.7 9.7 24 9.7 24 9.7s-11.7 0-15.1.9A5.5 5.5 0 0 0 5 14.5C4.1 18 4.1 24 4.1 24s0 6 .9 9.5a5.5 5.5 0 0 0 3.9 3.9c3.4.9 15.1.9 15.1.9s11.7 0 15.1-.9a5.5 5.5 0 0 0 3.9-3.9c.9-3.5.9-9.5.9-9.5s0-6-.9-9.5Z" fill="#ff0033"/>
-                  <path d="m20 30.5 10-6.5-10-6.5v13Z" fill="#fff"/>
-                </svg>
+              </li>
+              <li class="tech-item">
+                <svg class="icon" aria-hidden="true"><use href="#icon-youtube-studio" /></svg>
                 <span>YouTube Studio</span>
-              </div>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -287,43 +325,43 @@
         <div class="production-card">
           <div class="production-copy">
             <p data-i18n="production_text">Together with my wife, I create content for our personal YouTube channel, “Semeistvo Stoianovi,” where we share vlogs and a variety of other videos. I handle the video editing in DaVinci Resolve — from selecting and arranging footage to color correction, titles, and final delivery — and use Audacity to clean up and improve the audio.</p>
-            <div class="production-tools" aria-label="Production tools" data-i18n-aria-label="production_tools_label">
-              <span>DaVinci Resolve</span>
-              <span>Audacity</span>
-              <span>YouTube</span>
-            </div>
+            <ul class="production-tools" role="list" aria-label="Production tools" data-i18n-aria-label="production_tools_label">
+              <li>DaVinci Resolve</li>
+              <li>Audacity</li>
+              <li>YouTube</li>
+            </ul>
             <a class="youtube-link" href="https://www.youtube.com/@SemeistvoStoyanovi" target="_blank" rel="noopener noreferrer">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path id="youtube-icon-path" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12l-6.2 3.6Z"/></svg>
+              <svg class="icon" aria-hidden="true"><use href="#icon-youtube" /></svg>
               <span data-i18n="production_cta">Visit our YouTube channel</span>
               <span class="youtube-link-arrow" aria-hidden="true">→</span>
             </a>
           </div>
           <div class="channel-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><use href="#youtube-icon-path" /></svg>
-                    <strong>@SemeistvoStoyanovi</strong>
+            <svg class="icon" aria-hidden="true"><use href="#icon-youtube" /></svg>
+            <strong>@SemeistvoStoyanovi</strong>
           </div>
         </div>
       </section>
 
       <section class="section">
         <h2 data-i18n="volunteering">Volunteering</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-date">2023</div>
+        <ol class="timeline" role="list">
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2023">2023</time></p>
             <div class="timeline-content">
               <h3 data-i18n="humanitarian_title">Humanitarian Support at Harmanli Refugee Center</h3>
               <p data-i18n="humanitarian_text">I volunteered at the Harmanli Refugee Center, helping with food distribution and translating between Bulgarians and Americans. I also translated for a team building a kitchen for children in Cherven Bryag.</p>
             </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date" data-i18n="church_date">2021 - Present</div>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2021">2021</time> – <span data-i18n="present">Present</span></p>
             <div class="timeline-content">
               <h3 data-i18n="church_title">Tech Team Member @ First Baptist Church, Sofia</h3>
               <p data-i18n="church_text">Since 2021, I have served on the tech team at First Baptist Church in Sofia. I operate cameras during Sunday services and other live events, coordinate a team of two to four camera operators, and manage livestreams on YouTube and Facebook. This volunteer work has strengthened my technical and coordination skills while allowing me to contribute meaningfully to my community.</p>
             </div>
-          </div>
-          <div class="timeline-item">
-            <div class="timeline-date">09/2014 - 06/2016</div>
+          </li>
+          <li class="timeline-item">
+            <p class="timeline-date"><time datetime="2014-09">09/2014</time> – <time datetime="2016-06">06/2016</time></p>
             <div class="timeline-content">
               <h3 data-i18n="dance_title">Dance Teacher @ ORT School</h3>
               <ul>
@@ -331,18 +369,15 @@
                 <li data-i18n="dance_2">I helped them prepare and present their skills at the end-of-school concert.</li>
               </ul>
             </div>
-          </div>
-        </div>
+          </li>
+        </ol>
       </section>
     </main>
 
     <footer class="footer">
-      &copy; <span class="current-year"></span> <span data-i18n="footer">Robert Stoyanov — Thanks for stopping by!</span>
+      &copy; <time class="current-year">2026</time> <span data-i18n="footer">Robert Stoyanov — Thanks for stopping by!</span>
     </footer>
   </div>
-
-
-  <script type="module" src="script.js?v=20260828-modules"></script>
 </body>
 
 </html>

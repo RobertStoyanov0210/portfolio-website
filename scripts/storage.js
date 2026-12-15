@@ -1,6 +1,7 @@
-export function getPreference(key, fallback) {
+// localStorage can throw (privacy modes, disabled storage), so every access is guarded.
+export function getPreference(key, fallback = null) {
   try {
-    return localStorage.getItem(key) || fallback;
+    return localStorage.getItem(key) ?? fallback;
   } catch {
     return fallback;
   }
