@@ -807,3 +807,142 @@ header {
     transform: none !important;
   }
 }
+
+/* Planets that link to Rob's other sites. They stay in the side margins and only sway in place.
+   scripts/planets.js adds tap-to-reveal for touch screens. */
+.planets {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.planet {
+  --size: 72px;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  pointer-events: auto;
+  border-radius: 50%;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+  animation: planet-sway 10s ease-in-out infinite;
+}
+
+/* Centered in the empty right margin beside the 900px content column. */
+.planet--megdana {
+  top: 62%;
+  right: calc((100vw - 900px) / 4 - var(--size) / 2);
+  animation-duration: 13s;
+  animation-direction: reverse;
+  --planet-glow: #c76b4a; --planet-ink: #fff2f5; --planet-bg: #540a42;
+}
+
+.planet-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: filter 0.3s ease;
+}
+
+.planet--active .planet-body,
+.planet:hover .planet-body,
+.planet:focus-visible .planet-body {
+  filter: drop-shadow(0 0 10px var(--planet-glow));
+}
+
+.planet:hover,
+.planet:focus-visible,
+.planet--active {
+  animation-play-state: paused;
+}
+
+/* The label opens toward the content column. */
+.planet-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 10px);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  background: var(--planet-bg);
+  color: var(--planet-ink);
+  border: 1px solid var(--planet-glow);
+  box-shadow: 0 6px 18px var(--shadow-color);
+  font-size: 15px;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.planet-label small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.planet--megdana .planet-label {
+  left: auto;
+  right: calc(100% + 10px);
+}
+
+.planet--active .planet-label,
+.planet:hover .planet-label,
+.planet:focus-visible .planet-label {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* A few pixels each way, so it reads as floating but never wanders onto the text. */
+@keyframes planet-sway {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(8px, -6px); }
+  50% { transform: translate(-3px, 8px); }
+  75% { transform: translate(-8px, -4px); }
+}
+
+/* No side margins on narrower screens: the planet sits in the empty top-left corner
+   of the page and scroll away with it. */
+@media (max-width: 1099px) {
+  .planets {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0;
+  }
+
+  .planet {
+    --size: 56px;
+    top: 12px;
+  }
+
+  .planet--megdana {
+    right: auto;
+    left: 14px;
+  }
+
+  .planet-label,
+  .planet--megdana .planet-label {
+    top: calc(100% + 8px);
+    left: 0;
+    right: auto;
+    transform: translateY(-4px) scale(0.95);
+  }
+
+  .planet--active .planet-label,
+  .planet:hover .planet-label,
+  .planet:focus-visible .planet-label {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet,
+  .planet-body {
+    animation: none;
+  }
+}

@@ -62,22 +62,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=2026121502">
+  <link rel="stylesheet" href="style.css?v=2026121702">
 
   <!-- Every module gets the same version so a deploy refreshes all of them, not just the entry file.
        When you deploy changes, replace the date in every ?v= on this page (one find-and-replace). -->
   <script type="importmap">
     {
       "imports": {
-        "./script.js": "./script.js?v=2026121502",
-        "./scripts/background.js": "./scripts/background.js?v=2026121502",
-        "./scripts/current-year.js": "./scripts/current-year.js?v=2026121502",
-        "./scripts/i18n.js": "./scripts/i18n.js?v=2026121502",
-        "./scripts/preferences.js": "./scripts/preferences.js?v=2026121502",
-        "./scripts/site.js": "./scripts/site.js?v=2026121502",
-        "./scripts/storage.js": "./scripts/storage.js?v=2026121502",
-        "./scripts/timeline.js": "./scripts/timeline.js?v=2026121502",
-        "./scripts/translations.js": "./scripts/translations.js?v=2026121502"
+        "./script.js": "./script.js?v=2026121702",
+        "./scripts/background.js": "./scripts/background.js?v=2026121702",
+        "./scripts/current-year.js": "./scripts/current-year.js?v=2026121702",
+        "./scripts/i18n.js": "./scripts/i18n.js?v=2026121702",
+        "./scripts/planets.js": "./scripts/planets.js?v=2026121702",
+        "./scripts/preferences.js": "./scripts/preferences.js?v=2026121702",
+        "./scripts/site.js": "./scripts/site.js?v=2026121702",
+        "./scripts/storage.js": "./scripts/storage.js?v=2026121702",
+        "./scripts/timeline.js": "./scripts/timeline.js?v=2026121702",
+        "./scripts/translations.js": "./scripts/translations.js?v=2026121702"
       }
     }
   </script>
@@ -122,6 +123,21 @@
     <symbol id="icon-canva" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6 2 11c0 4 3 7 7 7h1.5c.8 0 1.5.7 1.5 1.5 0 1.4 1 2.5 2.4 2.5C19 22 22 17.5 22 12 22 6.5 17.5 2 12 2Zm-5 10a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></symbol>
   </svg>
   <canvas id="background-canvas" aria-hidden="true"></canvas>
+  <!-- Planets that link to Rob's other sites. They sway in place in the side margins (style.css). -->
+  <nav class="planets" aria-label="Other projects" data-i18n-aria-label="planets_label">
+    <a class="planet planet--megdana" href="https://megdana.rstoyanov.com/" aria-label="Megdana, family content studio"
+      data-i18n-aria-label="planet_megdana_label">
+      <svg class="planet-body" viewBox="0 0 100 100" aria-hidden="true">
+        <ellipse cx="50" cy="54" rx="48" ry="12" fill="none" stroke="#f3e8d5" stroke-width="2.5" transform="rotate(-18 50 54)" />
+        <circle cx="50" cy="50" r="32" fill="#540a42" />
+        <path d="M20 46c10-6 20 6 30 0s20 6 30 0v8c-10 6-20-6-30 0s-20-6-30 0z" fill="#c76b4a" />
+        <path d="M24 64c9-4 17 4 26 0s17 4 26 0" fill="none" stroke="#a8b89a" stroke-width="3" stroke-linecap="round" />
+        <path d="M2 54a48 12 0 0 0 96 0" fill="none" stroke="#f3e8d5" stroke-width="2.5" transform="rotate(-18 50 54)" />
+        <circle cx="86" cy="22" r="5" fill="#a8b89a" />
+      </svg>
+      <span class="planet-label"><strong>Мегдана</strong><small>megdana.rstoyanov.com</small></span>
+    </a>
+  </nav>
   <div class="site-controls" role="group" aria-label="Site preferences" data-i18n-aria-label="site_preferences_label">
     <button class="control-button" id="language-toggle" type="button" aria-label="Switch to Bulgarian"
       data-i18n-aria-label="language_toggle_label">
